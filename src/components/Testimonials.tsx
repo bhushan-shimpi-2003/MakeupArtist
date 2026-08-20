@@ -1,108 +1,71 @@
 "use client";
 
-import ScrollReveal from "./ScrollReveal";
 import { testimonials } from "@/lib/data";
 
 export default function Testimonials() {
   return (
-    <section className="py-24 lg:py-32 bg-[#FAF7F2]">
-      <div className="max-w-[1440px] mx-auto px-8 lg:px-16">
-
-        {/* Header */}
-        <div className="text-center mb-20">
-          <ScrollReveal>
-            <span className="section-label inline-block mb-4">Testimonials</span>
-          </ScrollReveal>
-          <ScrollReveal delay={100}>
-            <h2
-              className="text-[#1A1008]"
-              style={{
-                fontFamily: "var(--font-cormorant)",
-                fontSize: "clamp(2.2rem, 4.5vw, 4rem)",
-                fontWeight: 300,
-                letterSpacing: "0.05em",
-              }}
-            >
-              Kind Words
-            </h2>
-          </ScrollReveal>
-          <ScrollReveal delay={150}>
-            <div className="w-12 h-px bg-[#C9A96E] mx-auto mt-6" />
-          </ScrollReveal>
+    <section className="py-20 lg:py-28 bg-[#FAF7F2] border-t border-[#E8E2D6]">
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+        
+        {/* Section Heading */}
+        <div className="text-center mb-16">
+          <h2
+            className="text-[#1A1008] uppercase tracking-[0.25em]"
+            style={{
+              fontFamily: "var(--font-cormorant)",
+              fontSize: "clamp(2rem, 3.5vw, 3rem)",
+              fontWeight: 400,
+              letterSpacing: "0.22em",
+            }}
+          >
+            KIND WORDS
+          </h2>
+          <div className="w-12 h-px bg-[#9E7B3B] mx-auto mt-4" />
         </div>
 
-        {/* Three Column Testimonials */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
+        {/* 3 Columns Testimonials */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 text-center">
           {testimonials.map((t, idx) => (
-            <ScrollReveal key={t.id} delay={idx * 120} direction="up">
-              <div className="flex flex-col gap-6 h-full">
-                {/* Large quotation mark */}
-                <div
-                  className="text-[#C9A96E]"
-                  style={{
-                    fontFamily: "var(--font-cormorant)",
-                    fontSize: "5rem",
-                    lineHeight: 1,
-                    fontStyle: "italic",
-                    opacity: 0.4,
-                    marginBottom: "-1rem",
-                  }}
-                  aria-hidden="true"
-                >
-                  &ldquo;
-                </div>
-
-                {/* Quote */}
-                <blockquote>
-                  <p
-                    className="text-[#1A1008] italic"
-                    style={{
-                      fontFamily: "var(--font-cormorant)",
-                      fontSize: "1.2rem",
-                      lineHeight: 1.8,
-                      fontWeight: 400,
-                    }}
-                  >
-                    {t.isPlaceholder ? (
-                      <span className="text-[#3D2B1A]/60">{t.quote}</span>
-                    ) : (
-                      t.quote
-                    )}
-                  </p>
-                </blockquote>
-
-                {/* Divider */}
-                <div className="w-8 h-px bg-[#C9A96E]" />
-
-                {/* Attribution */}
-                <div>
-                  <p
-                    className="text-[#1A1008]"
-                    style={{
-                      fontFamily: "var(--font-montserrat)",
-                      fontSize: "0.7rem",
-                      fontWeight: 500,
-                      letterSpacing: "0.1em",
-                    }}
-                  >
-                    {t.name}
-                  </p>
-                  <p
-                    className="text-[#C9A96E] mt-1"
-                    style={{
-                      fontFamily: "var(--font-montserrat)",
-                      fontSize: "0.58rem",
-                      letterSpacing: "0.2em",
-                      textTransform: "uppercase",
-                    }}
-                  >
-                    {t.type}
-                  </p>
-                </div>
+            <div key={idx} className="flex flex-col items-center justify-between px-4">
+              
+              {/* Gold Quote Mark */}
+              <div
+                className="text-[#9E7B3B] text-4xl mb-3 select-none"
+                style={{ fontFamily: "serif", lineHeight: 1 }}
+              >
+                ““
               </div>
-            </ScrollReveal>
+
+              {/* Quote Body */}
+              <p
+                className="text-[#1A1008]/85 text-xs sm:text-[13px] leading-relaxed mb-6 max-w-xs italic"
+                style={{
+                  fontFamily: "var(--font-montserrat)",
+                  lineHeight: 1.8,
+                }}
+              >
+                {t.quote}
+              </p>
+
+              {/* Client Name */}
+              <span
+                className="text-[#1A1008] uppercase tracking-[0.2em] font-semibold text-[11px]"
+                style={{ fontFamily: "var(--font-montserrat)" }}
+              >
+                {t.name}
+              </span>
+
+            </div>
           ))}
         </div>
+
+        {/* Carousel Dots indicator matching mockup */}
+        <div className="flex items-center justify-center gap-2 mt-12">
+          <span className="w-2 h-2 rounded-full border border-[#9E7B3B]" />
+          <span className="w-2 h-2 rounded-full bg-[#9E7B3B]" />
+          <span className="w-2 h-2 rounded-full border border-[#9E7B3B]" />
+        </div>
+
       </div>
     </section>
   );

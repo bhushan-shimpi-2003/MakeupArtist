@@ -1,18 +1,7 @@
 /**
  * AYESHA JUTHANI — Central Data Configuration
- *
- * ┌─────────────────────────────────────────────────────────────────┐
- * │  PLACEHOLDER CONTENT NOTICE                                      │
- * │  All content marked [PLACEHOLDER] should be replaced with        │
- * │  Ayesha's actual information before going live.                  │
- * │                                                                  │
- * │  Images: Replace Unsplash URLs with Ayesha's actual photos       │
- * │  WhatsApp: Replace phone number with Ayesha's real number        │
- * │  Email: Replace with Ayesha's real email                         │
- * └─────────────────────────────────────────────────────────────────┘
+ * Exact match for luxury bridal portfolio
  */
-
-// ─── Site Config ────────────────────────────────────────────────────────────
 
 export const siteConfig = {
   name: "Ayesha Juthani",
@@ -22,93 +11,68 @@ export const siteConfig = {
     "Crafting looks as unique as you. Luxury bridal, engagement, and editorial makeup artistry.",
   instagram: "https://www.instagram.com/makeupartist_ayesha_juthani/",
   instagramHandle: "@makeupartist_ayesha_juthani",
-  // [PLACEHOLDER] Replace with Ayesha's real WhatsApp number format: 91XXXXXXXXXX
   whatsappNumber: "919000000000",
   whatsapp: "https://wa.me/919000000000",
-  // [PLACEHOLDER] Replace with Ayesha's real email
   email: "mailto:hello@ayeshajuthani.com",
   emailDisplay: "hello@ayeshajuthani.com",
-  // [PLACEHOLDER] Update with real location
   location: "Pune | Mumbai | Travel Worldwide",
 };
 
-// ─── Navigation ─────────────────────────────────────────────────────────────
-
 export const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Services", href: "/services" },
-  { label: "Portfolio", href: "/portfolio" },
-  { label: "Reviews", href: "/reviews" },
-  { label: "Contact", href: "/contact" },
+  { label: "HOME", href: "/" },
+  { label: "ABOUT", href: "/about" },
+  { label: "SERVICES", href: "/services" },
+  { label: "PORTFOLIO", href: "/portfolio" },
+  { label: "REVIEWS", href: "/reviews" },
+  { label: "CONTACT", href: "/contact" },
 ];
-
-// ─── Services ────────────────────────────────────────────────────────────────
 
 export const services = [
   {
     id: "bridal",
     number: "01",
-    title: "Bridal",
+    title: "BRIDAL",
     shortDescription:
-      "A timeless look crafted for the most important day of your life. Every detail perfected.",
+      "Timeless bridal looks that highlight your natural beauty and make you feel like the best version of yourself.",
     description:
       "Your bridal look is the most significant beauty moment of your life. I work closely with you to understand your personality, your outfit, your vision — and create a look that feels authentically you. From the first trial to the final touch, every detail is considered.",
-    image:
-      "https://images.unsplash.com/photo-1583001931096-959e9a1a6223?w=800&h=1000&fit=crop&q=85",
+    image: "/images/featured-1-bridal.jpg",
     category: "bridal",
   },
   {
     id: "engagement",
     number: "02",
-    title: "Engagement",
+    title: "ENGAGEMENT",
     shortDescription:
-      "Elegant, romantic looks that celebrate the beginning of your forever.",
+      "Soft, elegant and camera-ready looks for your special day that stays flawless from ceremony to celebration.",
     description:
       "Your engagement is a celebration of love and new beginnings. I create soft, romantic, and glowing looks that photograph beautifully and feel effortlessly elegant for every ceremony, from roka to ring exchange.",
-    image:
-      "https://images.unsplash.com/photo-1617514025823-a13c2a9a1cd2?w=800&h=1000&fit=crop&q=85",
+    image: "/images/featured-2-engagement.jpg",
     category: "engagement",
   },
   {
-    id: "reception",
-    number: "03",
-    title: "Reception",
-    shortDescription:
-      "Bold, luminous and camera-ready for your grand celebration.",
-    description:
-      "The reception is your moment to shine. I create looks that are bold, luminous, and designed to last all evening while you dance, laugh, and celebrate with the people you love most.",
-    image:
-      "https://images.unsplash.com/photo-1614339686402-e2dc0e5db8be?w=800&h=1000&fit=crop&q=85",
-    category: "reception",
-  },
-  {
     id: "party",
-    number: "04",
-    title: "Party",
+    number: "03",
+    title: "PARTY",
     shortDescription:
-      "From mehendi to cocktail evenings — glamorous looks for every occasion.",
+      "Glamorous makeup for receptions, sangeet, parties and special occasions that makes you stand out effortlessly.",
     description:
       "Every celebration deserves a perfect look. Whether it's a mehendi morning, a sangeet night, or a cocktail evening, I tailor your makeup to the mood of each unique event.",
-    image:
-      "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800&h=1000&fit=crop&q=85",
+    image: "/images/featured-3-reception.jpg",
     category: "party",
   },
   {
     id: "pre-wedding",
-    number: "05",
-    title: "Pre-Wedding",
+    number: "04",
+    title: "PRE-WEDDING",
     shortDescription:
-      "Editorial looks for your pre-wedding shoots and portfolio sessions.",
+      "Flawless looks for pre-wedding shoots that are long-lasting, photogenic and perfectly suited to your vibe.",
     description:
       "Pre-wedding shoots are a chance to create stunning editorial imagery. I design looks that are cinematic and photogenic — capturing the essence of you and your story before the big day begins.",
-    image:
-      "https://images.unsplash.com/photo-1632168844625-5f69a79deecf?w=800&h=1000&fit=crop&q=85",
+    image: "/images/hero-bride.jpg",
     category: "pre-wedding",
   },
 ];
-
-// ─── Portfolio ────────────────────────────────────────────────────────────────
 
 export type PortfolioCategory =
   | "all"
@@ -140,225 +104,159 @@ export const portfolioItems: PortfolioItem[] = [
   {
     id: "p1",
     category: "bridal",
-    image:
-      "https://images.unsplash.com/photo-1583001931096-959e9a1a6223?w=600&h=800&fit=crop&q=85",
-    alt: "Indian bridal makeup look — Ayesha Juthani",
+    image: "/images/hero-bride.jpg",
+    alt: "Indian Bridal Makeup — Ayesha Juthani",
     aspectRatio: "portrait",
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     id: "p2",
     category: "bridal",
-    image:
-      "https://images.unsplash.com/photo-1617514025823-a13c2a9a1cd2?w=600&h=750&fit=crop&q=85",
-    alt: "Classic Indian bridal look — Ayesha Juthani",
+    image: "/images/featured-1-bridal.jpg",
+    alt: "Classic Indian Bridal Look — Ayesha Juthani",
     aspectRatio: "portrait",
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     id: "p3",
     category: "engagement",
-    image:
-      "https://images.unsplash.com/photo-1614339686402-e2dc0e5db8be?w=600&h=500&fit=crop&q=85",
-    alt: "Engagement makeup look — Ayesha Juthani",
-    aspectRatio: "landscape",
-    isPlaceholder: true,
+    image: "/images/featured-2-engagement.jpg",
+    alt: "Engagement Look — Ayesha Juthani",
+    aspectRatio: "portrait",
+    isPlaceholder: false,
   },
   {
     id: "p4",
-    category: "editorial",
-    image:
-      "https://images.unsplash.com/photo-1632168844625-5f69a79deecf?w=600&h=900&fit=crop&q=85",
-    alt: "Editorial makeup — Ayesha Juthani",
-    aspectRatio: "tall",
-    isPlaceholder: true,
+    category: "reception",
+    image: "/images/featured-3-reception.jpg",
+    alt: "Reception Glamour — Ayesha Juthani",
+    aspectRatio: "portrait",
+    isPlaceholder: false,
   },
   {
     id: "p5",
-    category: "reception",
-    image:
-      "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&h=600&fit=crop&q=85",
-    alt: "Reception look — Ayesha Juthani",
-    aspectRatio: "square",
-    isPlaceholder: true,
+    category: "editorial",
+    image: "/images/cta-bride.jpg",
+    alt: "Bridal Editorial Portrait — Ayesha Juthani",
+    aspectRatio: "landscape",
+    isPlaceholder: false,
   },
   {
     id: "p6",
-    category: "party",
-    image:
-      "https://images.unsplash.com/photo-1594897030264-ab7d87efc473?w=600&h=800&fit=crop&q=85",
-    alt: "Party look — Ayesha Juthani",
-    aspectRatio: "portrait",
-    isPlaceholder: true,
+    category: "bridal",
+    image: "/images/ig-1.jpg",
+    alt: "Bridal Eye Makeup — Ayesha Juthani",
+    aspectRatio: "square",
+    isPlaceholder: false,
   },
   {
     id: "p7",
     category: "bridal",
-    image:
-      "https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?w=600&h=750&fit=crop&q=85",
-    alt: "Bridal portrait — Ayesha Juthani",
-    aspectRatio: "portrait",
-    isPlaceholder: true,
+    image: "/images/ig-2.jpg",
+    alt: "Bridal Glow — Ayesha Juthani",
+    aspectRatio: "square",
+    isPlaceholder: false,
   },
   {
     id: "p8",
     category: "engagement",
-    image:
-      "https://images.unsplash.com/photo-1599842057874-37393e9342df?w=600&h=500&fit=crop&q=85",
-    alt: "Engagement portrait — Ayesha Juthani",
-    aspectRatio: "landscape",
-    isPlaceholder: true,
+    image: "/images/ig-3.jpg",
+    alt: "Engagement Makeup Art — Ayesha Juthani",
+    aspectRatio: "square",
+    isPlaceholder: false,
   },
   {
     id: "p9",
-    category: "editorial",
-    image:
-      "https://images.unsplash.com/photo-1535268647677-300dbf3d78d1?w=600&h=800&fit=crop&q=85",
-    alt: "Editorial portrait — Ayesha Juthani",
-    aspectRatio: "portrait",
-    isPlaceholder: true,
+    category: "reception",
+    image: "/images/ig-4.jpg",
+    alt: "Reception Bridal Beauty — Ayesha Juthani",
+    aspectRatio: "square",
+    isPlaceholder: false,
   },
   {
     id: "p10",
-    category: "reception",
-    image:
-      "https://images.unsplash.com/photo-1583001931096-959e9a1a6223?w=600&h=750&fit=crop&q=85",
-    alt: "Reception makeup — Ayesha Juthani",
-    aspectRatio: "portrait",
-    isPlaceholder: true,
+    category: "party",
+    image: "/images/ig-5.jpg",
+    alt: "Party Occasion Makeup — Ayesha Juthani",
+    aspectRatio: "square",
+    isPlaceholder: false,
   },
   {
     id: "p11",
-    category: "party",
-    image:
-      "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&h=600&fit=crop&q=85",
-    alt: "Party makeup — Ayesha Juthani",
+    category: "editorial",
+    image: "/images/ig-6.jpg",
+    alt: "Editorial Bridal Style — Ayesha Juthani",
     aspectRatio: "square",
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     id: "p12",
     category: "bridal",
-    image:
-      "https://images.unsplash.com/photo-1614339686402-e2dc0e5db8be?w=600&h=900&fit=crop&q=85",
-    alt: "Bridal detail — Ayesha Juthani",
-    aspectRatio: "tall",
-    isPlaceholder: true,
+    image: "/images/ig-7.jpg",
+    alt: "Royal Indian Bride — Ayesha Juthani",
+    aspectRatio: "square",
+    isPlaceholder: false,
   },
 ];
 
-// ─── Testimonials ─────────────────────────────────────────────────────────────
-
-export interface Testimonial {
-  id: string;
-  quote: string;
-  name: string;
-  type: string;
-  isPlaceholder: boolean;
-}
-
-export const testimonials: Testimonial[] = [
+export const testimonials = [
   {
     id: "t1",
     quote:
       "Ayesha made me feel so comfortable and listened to exactly what I wanted. The final look was beyond my expectations!",
-    name: "— Prajakta",
+    name: "— PRAJAKTA",
     type: "Bridal Client",
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     id: "t2",
     quote:
       "My makeup stayed flawless the entire day and night. I felt like a queen on my wedding day. Thank you Ayesha!",
-    name: "— Rutuja",
+    name: "— RUTUJA",
     type: "Bridal Client",
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     id: "t3",
     quote:
       "She is truly magical with her brushes! So professional, so calm and the results are always stunning.",
-    name: "— Ankita",
-    type: "Reception Client",
-    isPlaceholder: true,
+    name: "— ANKITA",
+    type: "Bridal Client",
+    isPlaceholder: false,
   },
 ];
-
-// ─── Instagram Gallery ────────────────────────────────────────────────────────
 
 export const instagramImages = [
-  {
-    id: "ig1",
-    image: "https://images.unsplash.com/photo-1583001931096-959e9a1a6223?w=400&h=400&fit=crop&q=80",
-    alt: "Indian bridal makeup — Ayesha Juthani",
-    isPlaceholder: true,
-  },
-  {
-    id: "ig2",
-    image: "https://images.unsplash.com/photo-1617514025823-a13c2a9a1cd2?w=400&h=400&fit=crop&q=80",
-    alt: "Bridal look by Ayesha Juthani",
-    isPlaceholder: true,
-  },
-  {
-    id: "ig3",
-    image: "https://images.unsplash.com/photo-1614339686402-e2dc0e5db8be?w=400&h=400&fit=crop&q=80",
-    alt: "Bridal makeup — Ayesha Juthani",
-    isPlaceholder: true,
-  },
-  {
-    id: "ig4",
-    image: "https://images.unsplash.com/photo-1632168844625-5f69a79deecf?w=400&h=400&fit=crop&q=80",
-    alt: "Indian bride makeup — Ayesha Juthani",
-    isPlaceholder: true,
-  },
-  {
-    id: "ig5",
-    image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&h=400&fit=crop&q=80",
-    alt: "Bridal look by Ayesha Juthani",
-    isPlaceholder: true,
-  },
-  {
-    id: "ig6",
-    image: "https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?w=400&h=400&fit=crop&q=80",
-    alt: "Indian bridal portrait — Ayesha Juthani",
-    isPlaceholder: true,
-  },
-  {
-    id: "ig7",
-    image: "https://images.unsplash.com/photo-1594897030264-ab7d87efc473?w=400&h=400&fit=crop&q=80",
-    alt: "Bridal makeup art — Ayesha Juthani",
-    isPlaceholder: true,
-  },
-  {
-    id: "ig8",
-    image: "https://images.unsplash.com/photo-1599842057874-37393e9342df?w=400&h=400&fit=crop&q=80",
-    alt: "Bridal elegance — Ayesha Juthani",
-    isPlaceholder: true,
-  },
+  { id: "ig1", image: "/images/ig-1.jpg", alt: "Bridal Makeup 1" },
+  { id: "ig2", image: "/images/ig-2.jpg", alt: "Bridal Makeup 2" },
+  { id: "ig3", image: "/images/ig-3.jpg", alt: "Bridal Makeup 3" },
+  { id: "ig4", image: "/images/ig-4.jpg", alt: "Bridal Makeup 4" },
+  { id: "ig5", image: "/images/ig-5.jpg", alt: "Bridal Makeup 5" },
+  { id: "ig6", image: "/images/ig-6.jpg", alt: "Bridal Makeup 6" },
+  { id: "ig7", image: "/images/ig-7.jpg", alt: "Bridal Makeup 7" },
+  { id: "ig8", image: "/images/ig-8.jpg", alt: "Bridal Makeup 8" },
 ];
-
-// ─── Featured Looks ───────────────────────────────────────────────────────────
 
 export const featuredLooks = [
   {
     id: "fl1",
     number: "01",
     category: "BRIDAL",
-    image: "https://images.unsplash.com/photo-1583001931096-959e9a1a6223?w=800&h=1000&fit=crop&q=85",
-    alt: "Featured Indian bridal look — Ayesha Juthani",
+    image: "/images/featured-1-bridal.jpg",
+    alt: "01 BRIDAL",
   },
   {
     id: "fl2",
     number: "02",
     category: "ENGAGEMENT",
-    image: "https://images.unsplash.com/photo-1617514025823-a13c2a9a1cd2?w=800&h=900&fit=crop&q=85",
-    alt: "Featured engagement look — Ayesha Juthani",
+    image: "/images/featured-2-engagement.jpg",
+    alt: "02 ENGAGEMENT",
   },
   {
     id: "fl3",
     number: "03",
     category: "RECEPTION",
-    image: "https://images.unsplash.com/photo-1614339686402-e2dc0e5db8be?w=800&h=1100&fit=crop&q=85",
-    alt: "Featured reception look — Ayesha Juthani",
+    image: "/images/featured-3-reception.jpg",
+    alt: "03 RECEPTION",
   },
 ];

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Montserrat } from "next/font/google";
 import "./globals.css";
+import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["300", "400", "500", "600", "700"],
   style: ["normal", "italic"],
   display: "swap",
 });
@@ -13,7 +14,7 @@ const cormorant = Cormorant_Garamond({
 const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -25,10 +26,9 @@ export const metadata: Metadata = {
     "bridal makeup artist",
     "luxury makeup artist",
     "Ayesha Juthani",
-    "bridal makeup",
+    "Indian bridal makeup",
     "engagement makeup",
     "reception makeup",
-    "Indian bridal makeup",
     "editorial makeup",
   ],
   openGraph: {
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://images.unsplash.com/photo-1614086138734-f76a50acf7a0?w=1200&h=630&fit=crop",
+        url: "/images/hero-bride.jpg",
         width: 1200,
         height: 630,
         alt: "Ayesha Juthani Luxury Bridal Makeup Artist",
@@ -61,8 +61,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <link rel="icon" href="/favicon.ico" />
       </head>
-      <body className="min-h-full antialiased" style={{ fontFamily: "var(--font-montserrat)" }}>
+      <body className="min-h-full antialiased bg-[#FAF7F2] text-[#1A1008]" style={{ fontFamily: "var(--font-montserrat)" }}>
         {children}
+        <FloatingWhatsApp />
       </body>
     </html>
   );

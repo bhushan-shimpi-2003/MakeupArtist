@@ -1,56 +1,56 @@
 "use client";
 
-import ScrollReveal from "./ScrollReveal";
-
-const artistry = [
+const artistryItems = [
   {
-    number: "01",
-    title: "Bridal",
+    title: "BRIDAL",
     description:
-      "A timeless bridal look crafted with precision — from the softest daytime glows to the most dramatic evening drama.",
+      "Timeless bridal looks that highlight your natural beauty and make you feel like the best version of yourself.",
     icon: (
-      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M14 2C14 2 8 8 8 14C8 17.3137 10.6863 20 14 20C17.3137 20 20 17.3137 20 14C20 8 14 2 14 2Z" stroke="#C9A96E" strokeWidth="0.8" fill="none"/>
-        <path d="M14 20V26" stroke="#C9A96E" strokeWidth="0.8"/>
-        <path d="M10 24H18" stroke="#C9A96E" strokeWidth="0.8"/>
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        {/* Bridal Tiara / Crown line art */}
+        <path d="M6 22L9 11L16 17L23 11L26 22H6Z" stroke="#9E7B3B" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
+        <circle cx="16" cy="11" r="1.5" stroke="#9E7B3B" strokeWidth="1.2"/>
+        <circle cx="9" cy="8" r="1.2" stroke="#9E7B3B" strokeWidth="1.2"/>
+        <circle cx="23" cy="8" r="1.2" stroke="#9E7B3B" strokeWidth="1.2"/>
+        <path d="M4 24H28" stroke="#9E7B3B" strokeWidth="1.2" strokeLinecap="round"/>
       </svg>
     ),
   },
   {
-    number: "02",
-    title: "Engagement",
+    title: "ENGAGEMENT",
     description:
-      "Romantic and luminous looks that celebrate the beginning of your forever — effortless elegance for every ceremony.",
+      "Soft, elegant and camera-ready looks for your special day that stays flawless from ceremony to celebration.",
     icon: (
-      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="14" cy="14" r="9" stroke="#C9A96E" strokeWidth="0.8" fill="none"/>
-        <circle cx="14" cy="14" r="4" stroke="#C9A96E" strokeWidth="0.8" fill="none"/>
-        <path d="M14 5V3M14 25V23M5 14H3M25 14H23" stroke="#C9A96E" strokeWidth="0.8"/>
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        {/* Twin Rings / Flower motif */}
+        <circle cx="12" cy="16" r="7" stroke="#9E7B3B" strokeWidth="1.2"/>
+        <circle cx="20" cy="16" r="7" stroke="#9E7B3B" strokeWidth="1.2"/>
+        <path d="M16 11L17.5 7H14.5L16 11Z" stroke="#9E7B3B" strokeWidth="1.2" strokeLinejoin="round"/>
       </svg>
     ),
   },
   {
-    number: "03",
-    title: "Party",
+    title: "PARTY",
     description:
-      "From mehendi mornings to cocktail evenings — glamorous looks tailored to every celebration and mood.",
+      "Glamorous makeup for receptions, sangeet, parties and special occasions that makes you stand out effortlessly.",
     icon: (
-      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M14 3L16.5 10H24L18 14.5L20.5 21.5L14 17L7.5 21.5L10 14.5L4 10H11.5L14 3Z" stroke="#C9A96E" strokeWidth="0.8" fill="none"/>
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        {/* Starburst / Sparkle motif */}
+        <path d="M16 4V28M4 16H28M7.5 7.5L24.5 24.5M24.5 7.5L7.5 24.5" stroke="#9E7B3B" strokeWidth="1.2" strokeLinecap="round"/>
+        <circle cx="16" cy="16" r="3" fill="#9E7B3B" fillOpacity="0.2" stroke="#9E7B3B" strokeWidth="1.2"/>
       </svg>
     ),
   },
   {
-    number: "04",
-    title: "Pre-Wedding",
+    title: "PRE-WEDDING",
     description:
-      "Editorial and cinematic looks designed for your pre-wedding shoots — photogenic, expressive, and unforgettable.",
+      "Flawless looks for pre-wedding shoots that are long-lasting, photogenic and perfectly suited to your vibe.",
     icon: (
-      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="3" y="7" width="22" height="16" rx="1" stroke="#C9A96E" strokeWidth="0.8" fill="none"/>
-        <circle cx="14" cy="15" r="4" stroke="#C9A96E" strokeWidth="0.8" fill="none"/>
-        <path d="M10 7V5M18 7V5" stroke="#C9A96E" strokeWidth="0.8"/>
-        <path d="M20 11H23" stroke="#C9A96E" strokeWidth="0.8"/>
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        {/* Camera / Lens / Lotus editorial icon */}
+        <rect x="5" y="9" width="22" height="16" rx="2" stroke="#9E7B3B" strokeWidth="1.2"/>
+        <circle cx="16" cy="17" r="5" stroke="#9E7B3B" strokeWidth="1.2"/>
+        <path d="M12 9L14 6H18L20 9" stroke="#9E7B3B" strokeWidth="1.2" strokeLinejoin="round"/>
       </svg>
     ),
   },
@@ -58,89 +58,65 @@ const artistry = [
 
 export default function TheArtistry() {
   return (
-    <section className="py-24 lg:py-32 bg-[#F0EBE1]">
-      <div className="max-w-[1440px] mx-auto px-8 lg:px-16">
-
-        {/* Section Header — Centered */}
-        <div className="text-center mb-20">
-          <ScrollReveal>
-            <span className="section-label mb-4 inline-block">Services</span>
-          </ScrollReveal>
-          <ScrollReveal delay={100}>
-            <h2
-              className="text-[#1A1008]"
-              style={{
-                fontFamily: "var(--font-cormorant)",
-                fontSize: "clamp(2.2rem, 4.5vw, 4rem)",
-                fontWeight: 300,
-                letterSpacing: "0.05em",
-              }}
-            >
-              The Artistry
-            </h2>
-          </ScrollReveal>
-          <ScrollReveal delay={200}>
-            <div className="w-12 h-px bg-[#C9A96E] mx-auto mt-6" />
-          </ScrollReveal>
+    <section className="py-20 lg:py-24 bg-[#FAF7F2] border-t border-b border-[#E8E2D6]">
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+        
+        {/* Section Heading — Exact match from mockup */}
+        <div className="text-center mb-16">
+          <h2
+            className="text-[#1A1008] uppercase tracking-[0.25em]"
+            style={{
+              fontFamily: "var(--font-cormorant)",
+              fontSize: "clamp(2rem, 3.5vw, 3rem)",
+              fontWeight: 400,
+              letterSpacing: "0.22em",
+            }}
+          >
+            THE ARTISTRY
+          </h2>
+          <div className="w-12 h-px bg-[#9E7B3B] mx-auto mt-4" />
         </div>
 
-        {/* Four Columns */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 border-t border-[#E5DDD1]">
-          {artistry.map((item, idx) => (
-            <ScrollReveal key={item.number} delay={idx * 120} direction="up">
-              <div
-                className="p-8 lg:p-10 border-b lg:border-b-0 lg:border-r border-[#E5DDD1] flex flex-col gap-6 group transition-colors duration-500 hover:bg-[#FAF7F2]"
-              >
-                {/* Icon */}
-                <div className="flex items-center justify-between">
-                  <div className="opacity-70 group-hover:opacity-100 transition-opacity duration-300">
-                    {item.icon}
-                  </div>
-                  <span
-                    className="text-[#C9A96E]"
-                    style={{
-                      fontFamily: "var(--font-montserrat)",
-                      fontSize: "0.55rem",
-                      letterSpacing: "0.25em",
-                    }}
-                  >
-                    {item.number}
-                  </span>
-                </div>
-
-                {/* Title */}
-                <h3
-                  className="text-[#1A1008]"
-                  style={{
-                    fontFamily: "var(--font-cormorant)",
-                    fontSize: "1.75rem",
-                    fontWeight: 400,
-                    letterSpacing: "0.05em",
-                  }}
-                >
-                  {item.title}
-                </h3>
-
-                {/* Description */}
-                <p
-                  className="text-[#3D2B1A]"
-                  style={{
-                    fontFamily: "var(--font-montserrat)",
-                    fontSize: "0.78rem",
-                    lineHeight: 1.85,
-                  }}
-                >
-                  {item.description}
-                </p>
-
-                {/* Animated underline */}
-                <div
-                  className="w-0 h-px bg-[#C9A96E] group-hover:w-8 transition-all duration-500"
-                />
+        {/* 4 Columns Side-by-Side with divider lines */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E8E2D6]">
+          {artistryItems.map((item, idx) => (
+            <div
+              key={idx}
+              className="px-6 lg:px-8 py-8 sm:py-4 flex flex-col items-center text-center group transition-colors duration-300"
+            >
+              {/* Gold Line Art Icon */}
+              <div className="mb-5 flex items-center justify-center h-10 w-10 text-[#9E7B3B] transition-transform duration-300 group-hover:scale-110">
+                {item.icon}
               </div>
-            </ScrollReveal>
+
+              {/* Title */}
+              <h3
+                className="text-[#1A1008] uppercase mb-4"
+                style={{
+                  fontFamily: "var(--font-montserrat)",
+                  fontSize: "0.85rem",
+                  fontWeight: 600,
+                  letterSpacing: "0.18em",
+                }}
+              >
+                {item.title}
+              </h3>
+
+              {/* Description */}
+              <p
+                className="text-[#1A1008]/80 max-w-xs"
+                style={{
+                  fontFamily: "var(--font-montserrat)",
+                  fontSize: "0.78rem",
+                  lineHeight: 1.75,
+                }}
+              >
+                {item.description}
+              </p>
+            </div>
           ))}
         </div>
+
       </div>
     </section>
   );

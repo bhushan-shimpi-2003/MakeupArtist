@@ -3,170 +3,122 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import ScrollReveal from "@/components/ScrollReveal";
 import { services } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Services | Ayesha Juthani Luxury Makeup Artist",
   description:
-    "Discover Ayesha Juthani's luxury makeup services — bridal, engagement, reception, party, and pre-wedding editorial looks.",
+    "Discover Ayesha Juthani's luxury makeup services — bridal, engagement, party, and pre-wedding editorial looks.",
 };
 
 export default function ServicesPage() {
   return (
     <>
       <Navbar />
-      <main>
+      <main className="bg-[#FAF7F2]">
 
-        {/* ─── Page Hero ─── */}
-        <section
-          className="pt-40 pb-20 bg-[#FAF7F2] text-center"
-        >
-          <ScrollReveal>
-            <span className="section-label inline-block mb-4">What I Offer</span>
-          </ScrollReveal>
-          <ScrollReveal delay={100}>
+        {/* ─── Hero ─── */}
+        <section className="pt-36 pb-16 text-center">
+          <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+            <span className="text-[#9E7B3B] uppercase tracking-[0.25em] text-xs font-semibold block mb-2">WHAT I OFFER</span>
             <h1
               className="text-[#1A1008]"
               style={{
                 fontFamily: "var(--font-cormorant)",
-                fontSize: "clamp(3rem, 7vw, 6rem)",
-                fontWeight: 300,
+                fontSize: "clamp(3rem, 6vw, 5rem)",
+                fontWeight: 400,
                 lineHeight: 1.05,
               }}
             >
               Services
             </h1>
-          </ScrollReveal>
-          <ScrollReveal delay={150}>
-            <div className="w-12 h-px bg-[#C9A96E] mx-auto mt-6" />
-          </ScrollReveal>
-          <ScrollReveal delay={200}>
+            <div className="w-12 h-px bg-[#9E7B3B] mx-auto mt-4" />
             <p
-              className="text-[#3D2B1A] mt-6 max-w-xl mx-auto"
-              style={{
-                fontFamily: "var(--font-montserrat)",
-                fontSize: "0.82rem",
-                lineHeight: 1.9,
-              }}
+              className="text-[#1A1008]/80 mt-6 max-w-xl mx-auto text-sm"
+              style={{ fontFamily: "var(--font-montserrat)", lineHeight: 1.8 }}
             >
-              Each service is designed around you — your vision, your style,
-              your story.
+              Each service is customized around your personality, outfit, and the mood of your ceremony.
             </p>
-          </ScrollReveal>
+          </div>
         </section>
 
-        {/* ─── Services ─── */}
+        {/* ─── Services List ─── */}
         {services.map((service, idx) => (
           <section
             key={service.id}
-            className={`py-20 lg:py-28 ${idx % 2 === 0 ? "bg-[#FAF7F2]" : "bg-[#F0EBE1]"}`}
+            className={`py-16 lg:py-24 ${idx % 2 === 0 ? "bg-[#FAF7F2]" : "bg-[#F0EBE1]"} border-t border-[#E8E2D6]`}
           >
-            <div className="max-w-[1440px] mx-auto px-8 lg:px-16">
+            <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
               <div
-                className={`grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center ${
-                  idx % 2 !== 0 ? "lg:flex lg:flex-row-reverse" : ""
+                className={`grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center ${
+                  idx % 2 !== 0 ? "lg:flex-row-reverse" : ""
                 }`}
               >
-                {/* Image */}
-                <ScrollReveal direction={idx % 2 === 0 ? "left" : "right"}>
-                  <div
-                    className="relative img-hover-zoom overflow-hidden"
-                    style={{ aspectRatio: "4/5" }}
-                  >
+                {/* Service Image */}
+                <div className={`lg:col-span-5 ${idx % 2 !== 0 ? "lg:order-2" : "lg:order-1"}`}>
+                  <div className="relative h-[380px] sm:h-[450px] rounded overflow-hidden shadow-lg">
                     <Image
                       src={service.image}
-                      alt={`${service.title} makeup by Ayesha Juthani [PLACEHOLDER]`}
+                      alt={service.title}
                       fill
-                      className="object-cover"
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                      loading={idx === 0 ? "eager" : "lazy"}
+                      className="object-cover object-top"
+                      sizes="(max-width: 1024px) 100vw, 40vw"
                     />
                   </div>
-                </ScrollReveal>
+                </div>
 
-                {/* Text */}
-                <div className={idx % 2 !== 0 ? "lg:pr-16" : ""}>
-                  <ScrollReveal delay={100}>
-                    <span
-                      className="text-[#C9A96E] block mb-3"
+                {/* Service Details */}
+                <div className={`lg:col-span-7 flex flex-col justify-center ${idx % 2 !== 0 ? "lg:order-1" : "lg:order-2"}`}>
+                  <span
+                    className="text-[#9E7B3B] font-semibold text-xs tracking-[0.25em] mb-2"
+                    style={{ fontFamily: "var(--font-montserrat)" }}
+                  >
+                    {service.number}
+                  </span>
+
+                  <h2
+                    className="text-[#1A1008] uppercase mb-4"
+                    style={{
+                      fontFamily: "var(--font-cormorant)",
+                      fontSize: "clamp(2.2rem, 3.8vw, 3.4rem)",
+                      fontWeight: 400,
+                    }}
+                  >
+                    {service.title}
+                  </h2>
+
+                  <div className="w-10 h-px bg-[#9E7B3B] mb-6" />
+
+                  <p
+                    className="text-[#1A1008]/85 mb-8 text-sm leading-relaxed max-w-xl"
+                    style={{ fontFamily: "var(--font-montserrat)", lineHeight: 1.85 }}
+                  >
+                    {service.description}
+                  </p>
+
+                  <div>
+                    <Link
+                      href="/contact"
+                      className="inline-flex items-center justify-center transition-all duration-300 no-underline text-[#FAF7F2] hover:bg-[#85652D]"
                       style={{
+                        backgroundColor: "#9E7B3B",
+                        padding: "0.8rem 2rem",
                         fontFamily: "var(--font-montserrat)",
-                        fontSize: "0.55rem",
-                        letterSpacing: "0.3em",
+                        fontSize: "0.65rem",
+                        fontWeight: 600,
+                        letterSpacing: "0.2em",
                         textTransform: "uppercase",
+                        borderRadius: "2px",
                       }}
                     >
-                      {service.number}
-                    </span>
-                  </ScrollReveal>
-                  <ScrollReveal delay={150}>
-                    <h2
-                      className="text-[#1A1008] mb-6"
-                      style={{
-                        fontFamily: "var(--font-cormorant)",
-                        fontSize: "clamp(2.2rem, 4vw, 3.8rem)",
-                        fontWeight: 300,
-                        lineHeight: 1.1,
-                      }}
-                    >
-                      {service.title}
-                    </h2>
-                  </ScrollReveal>
-                  <ScrollReveal delay={200}>
-                    <div className="w-8 h-px bg-[#C9A96E] mb-8" />
-                  </ScrollReveal>
-                  <ScrollReveal delay={250}>
-                    <p
-                      className="text-[#3D2B1A] mb-10"
-                      style={{
-                        fontFamily: "var(--font-montserrat)",
-                        fontSize: "0.85rem",
-                        lineHeight: 2,
-                      }}
-                    >
-                      {service.description}
-                    </p>
-                  </ScrollReveal>
-                  <ScrollReveal delay={300}>
-                    <Link href="/contact" className="btn-outline">
-                      Enquire for Your Date
+                      ENQUIRE FOR YOUR DATE
                     </Link>
-                  </ScrollReveal>
+                  </div>
                 </div>
               </div>
             </div>
           </section>
         ))}
-
-        {/* ─── Final CTA ─── */}
-        <section className="py-20 bg-[#1A1008] text-center px-8">
-          <ScrollReveal>
-            <h2
-              className="text-[#FAF7F2] mb-6"
-              style={{
-                fontFamily: "var(--font-cormorant)",
-                fontSize: "clamp(2rem, 4vw, 3.5rem)",
-                fontWeight: 300,
-              }}
-            >
-              Ready to Begin?
-            </h2>
-          </ScrollReveal>
-          <ScrollReveal delay={100}>
-            <p
-              className="text-[#FAF7F2]/60 mb-10 max-w-md mx-auto"
-              style={{ fontFamily: "var(--font-montserrat)", fontSize: "0.82rem", lineHeight: 1.9 }}
-            >
-              Every great look begins with a conversation. Reach out and let&apos;s start planning your perfect bridal beauty moment.
-            </p>
-          </ScrollReveal>
-          <ScrollReveal delay={200}>
-            <Link href="/contact" className="btn-outline-ivory">
-              Enquire for Your Date
-            </Link>
-          </ScrollReveal>
-        </section>
 
       </main>
       <Footer />

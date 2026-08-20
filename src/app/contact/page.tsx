@@ -5,33 +5,21 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import ScrollReveal from "@/components/ScrollReveal";
 import { siteConfig } from "@/lib/data";
 
 const eventTypes = [
-  "Bridal",
+  "Bridal Makeup",
   "Engagement",
   "Reception",
-  "Mehendi / Haldi",
-  "Sangeet",
+  "Mehendi / Sangeet / Haldi",
   "Party / Cocktail",
   "Pre-Wedding Shoot",
-  "Editorial",
-  "Other",
+  "Editorial / Fashion",
+  "Other Celebration",
 ];
 
-interface FormData {
-  name: string;
-  email: string;
-  phone: string;
-  date: string;
-  eventType: string;
-  venue: string;
-  message: string;
-}
-
 export default function ContactPage() {
-  const [form, setForm] = useState<FormData>({
+  const [form, setForm] = useState({
     name: "",
     email: "",
     phone: "",
@@ -43,9 +31,7 @@ export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
 
   const handleChange = (
-    e: React.ChangeEvent<
-      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
@@ -53,325 +39,207 @@ export default function ContactPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    // ── Build a rich WhatsApp message from the form ──
-    const lines = [
-      `Hi Ayesha! 👋 I'd like to enquire about your makeup services.`,
-      ``,
-      `📝 *ENQUIRY DETAILS*`,
-      `━━━━━━━━━━━━━━━━━━━━`,
+    // Format professional WhatsApp inquiry message
+    const msg = [
+      `*🌸 BRIDAL / EVENT MAKEUP ENQUIRY 🌸*`,
+      `━━━━━━━━━━━━━━━━━━━━━━━━━━`,
       `👤 *Name:* ${form.name}`,
+      `📱 *Phone / WhatsApp:* ${form.phone}`,
       form.email ? `📧 *Email:* ${form.email}` : "",
-      `📱 *Phone:* ${form.phone}`,
       form.date ? `📅 *Event Date:* ${form.date}` : "",
-      form.eventType ? `💄 *Event Type:* ${form.eventType}` : "",
-      form.venue ? `📍 *Venue / Location:* ${form.venue}` : "",
-      form.message ? `\n💬 *Message:*\n${form.message}` : "",
-      ``,
-      `Looking forward to hearing from you! 🌸`,
+      form.eventType ? `💄 *Service:* ${form.eventType}` : "",
+      form.venue ? `📍 *Venue / City:* ${form.venue}` : "",
+      form.message ? `\n💬 *Notes / Requirements:*\n${form.message}` : "",
+      `━━━━━━━━━━━━━━━━━━━━━━━━━━`,
+      `_Sent from ayeshajuthani.com_`,
     ]
-      .filter((line) => line !== null && line !== undefined)
+      .filter(Boolean)
       .join("\n");
 
-    const encoded = encodeURIComponent(lines);
-    const waUrl = `https://wa.me/${siteConfig.whatsappNumber}?text=${encoded}`;
-
-    // Open WhatsApp in a new tab
+    const waUrl = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(msg)}`;
     window.open(waUrl, "_blank", "noopener,noreferrer");
-
-    // Mark as submitted
     setSubmitted(true);
   };
 
   const inputStyle: React.CSSProperties = {
     fontFamily: "var(--font-montserrat)",
     fontSize: "0.82rem",
-    letterSpacing: "0.03em",
     width: "100%",
-    padding: "0.9rem 0",
+    padding: "0.85rem 0",
     background: "transparent",
     border: "none",
-    borderBottom: "1px solid #E5DDD1",
+    borderBottom: "1.5px solid #E8E2D6",
     color: "#1A1008",
     outline: "none",
-    transition: "border-color 0.3s ease",
+    transition: "border-color 0.2s ease",
   };
 
   const labelStyle: React.CSSProperties = {
     fontFamily: "var(--font-montserrat)",
     fontSize: "0.58rem",
-    letterSpacing: "0.25em",
+    letterSpacing: "0.22em",
     textTransform: "uppercase" as const,
-    color: "#C9A96E",
+    color: "#9E7B3B",
     display: "block",
-    marginBottom: "0.3rem",
+    marginBottom: "0.25rem",
+    fontWeight: 600,
   };
 
   return (
     <>
       <Navbar />
-      <main>
-
-        {/* ─── Hero ─── */}
-        <section className="pt-40 pb-16 bg-[#FAF7F2] text-center">
-          <ScrollReveal>
-            <span className="section-label inline-block mb-4">Get in Touch</span>
-          </ScrollReveal>
-          <ScrollReveal delay={100}>
-            <h1
-              className="text-[#1A1008]"
-              style={{
-                fontFamily: "var(--font-cormorant)",
-                fontSize: "clamp(2.5rem, 6vw, 5.5rem)",
-                fontWeight: 300,
-                lineHeight: 1.1,
-              }}
-            >
-              Let&apos;s Create Something
-              <br />
-              <em style={{ color: "#C9A96E" }}>Beautiful.</em>
-            </h1>
-          </ScrollReveal>
-          <ScrollReveal delay={150}>
-            <div className="w-12 h-px bg-[#C9A96E] mx-auto mt-6" />
-          </ScrollReveal>
-          <ScrollReveal delay={200}>
-            <p
-              className="text-[#3D2B1A] mt-6 max-w-xl mx-auto"
-              style={{ fontFamily: "var(--font-montserrat)", fontSize: "0.82rem", lineHeight: 1.9 }}
-            >
-              Fill in the enquiry form below — it will open a WhatsApp message to Ayesha
-              with all your details pre-filled.
-            </p>
-          </ScrollReveal>
+      <main className="bg-[#FAF7F2] pt-32 pb-24">
+        
+        {/* ─── Page Title ─── */}
+        <section className="text-center mb-16 px-6">
+          <span className="text-[#9E7B3B] uppercase tracking-[0.25em] text-xs font-semibold block mb-2">
+            BOOK YOUR DATE
+          </span>
+          <h1
+            className="text-[#1A1008]"
+            style={{
+              fontFamily: "var(--font-cormorant)",
+              fontSize: "clamp(2.6rem, 5.5vw, 4.8rem)",
+              fontWeight: 400,
+              lineHeight: 1.1,
+            }}
+          >
+            Let&apos;s Create Something
+            <br />
+            <span style={{ color: "#9E7B3B" }}>Beautiful.</span>
+          </h1>
+          <div className="w-12 h-px bg-[#9E7B3B] mx-auto mt-4" />
+          <p
+            className="text-[#1A1008]/80 mt-4 max-w-lg mx-auto text-xs sm:text-sm"
+            style={{ fontFamily: "var(--font-montserrat)", lineHeight: 1.8 }}
+          >
+            Fill out the form below to immediately send your inquiry directly to Ayesha on WhatsApp.
+          </p>
         </section>
 
-        {/* ─── Main Section ─── */}
-        <section className="py-16 pb-28 bg-[#FAF7F2]">
-          <div className="max-w-[1440px] mx-auto px-8 lg:px-16">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 lg:gap-32">
+        {/* ─── Split Container ─── */}
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
 
-              {/* Left — Contact Info + Image */}
-              <ScrollReveal direction="left">
-                <div className="flex flex-col gap-10">
+            {/* Left: Bridal Image + Direct Contacts (~40% width) */}
+            <div className="lg:col-span-5 flex flex-col gap-8">
+              <div className="relative h-[380px] sm:h-[450px] rounded overflow-hidden shadow-xl">
+                <Image
+                  src="/images/hero-bride.jpg"
+                  alt="Ayesha Juthani Bridal Makeup"
+                  fill
+                  className="object-cover object-top"
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                />
+              </div>
 
-                  {/* Image */}
-                  <div className="relative overflow-hidden" style={{ aspectRatio: "4/5" }}>
-                    <Image
-                      src="https://images.unsplash.com/photo-1614339686402-e2dc0e5db8be?w=700&h=900&fit=crop&q=85"
-                      alt="Contact Ayesha Juthani [PLACEHOLDER: replace with Ayesha's photo]"
-                      fill
-                      className="object-cover"
-                      sizes="(max-width: 1024px) 100vw, 50vw"
+              {/* Direct Info List */}
+              <div className="bg-white p-8 rounded border border-[#E8E2D6] shadow-sm flex flex-col gap-5">
+                <div>
+                  <span style={labelStyle}>INSTAGRAM</span>
+                  <a
+                    href={siteConfig.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#1A1008] hover:text-[#9E7B3B] text-sm font-semibold transition-colors no-underline"
+                    style={{ fontFamily: "var(--font-montserrat)" }}
+                  >
+                    {siteConfig.instagramHandle}
+                  </a>
+                </div>
+
+                <div>
+                  <span style={labelStyle}>WHATSAPP</span>
+                  <a
+                    href={siteConfig.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#1A1008] hover:text-[#9E7B3B] text-sm font-semibold transition-colors no-underline"
+                    style={{ fontFamily: "var(--font-montserrat)" }}
+                  >
+                    Message on WhatsApp
+                  </a>
+                </div>
+
+                <div>
+                  <span style={labelStyle}>LOCATION & TRAVEL</span>
+                  <p
+                    className="text-[#1A1008] text-sm font-semibold"
+                    style={{ fontFamily: "var(--font-montserrat)" }}
+                  >
+                    {siteConfig.location}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Interactive Booking Form (~60% width) */}
+            <div className="lg:col-span-7 bg-white p-8 sm:p-12 rounded border border-[#E8E2D6] shadow-md">
+              {submitted ? (
+                <div className="text-center py-12 flex flex-col items-center gap-5">
+                  <div className="w-16 h-16 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-lg">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                    </svg>
+                  </div>
+                  <h3
+                    className="text-[#1A1008] text-3xl"
+                    style={{ fontFamily: "var(--font-cormorant)" }}
+                  >
+                    WhatsApp Chat Initiated!
+                  </h3>
+                  <p
+                    className="text-[#1A1008]/80 text-sm max-w-md leading-relaxed"
+                    style={{ fontFamily: "var(--font-montserrat)" }}
+                  >
+                    Your enquiry details have been pre-formatted and opened in WhatsApp. Simply tap <strong>Send</strong> to connect directly with Ayesha.
+                  </p>
+                  <button
+                    onClick={() => setSubmitted(false)}
+                    className="mt-4 text-[#9E7B3B] underline text-xs tracking-widest uppercase font-semibold"
+                  >
+                    Send Another Enquiry
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="flex flex-col gap-6" noValidate>
+                  
+                  <div className="mb-2">
+                    <h2
+                      className="text-[#1A1008] text-2xl"
+                      style={{ fontFamily: "var(--font-cormorant)" }}
+                    >
+                      Enquiry & Availability Request
+                    </h2>
+                    <p
+                      className="text-[#1A1008]/70 text-xs mt-1"
+                      style={{ fontFamily: "var(--font-montserrat)" }}
+                    >
+                      Submit this form to launch WhatsApp with all your details pre-filled.
+                    </p>
+                  </div>
+
+                  {/* Full Name */}
+                  <div>
+                    <label htmlFor="name" style={labelStyle}>YOUR NAME *</label>
+                    <input
+                      id="name"
+                      name="name"
+                      type="text"
+                      required
+                      value={form.name}
+                      onChange={handleChange}
+                      placeholder="e.g. Radhika Sharma"
+                      style={inputStyle}
+                      onFocus={(e) => (e.target.style.borderBottomColor = "#9E7B3B")}
+                      onBlur={(e) => (e.target.style.borderBottomColor = "#E8E2D6")}
                     />
                   </div>
 
-                  {/* Contact Details */}
-                  <div className="flex flex-col gap-7">
-                    {/* Instagram */}
+                  {/* Phone + Email Grid */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div>
-                      <span style={labelStyle}>Instagram</span>
-                      <a
-                        href={siteConfig.instagram}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2 text-[#1A1008] hover:text-[#C9A96E] transition-colors no-underline"
-                        style={{
-                          fontFamily: "var(--font-cormorant)",
-                          fontSize: "1.25rem",
-                          letterSpacing: "0.03em",
-                        }}
-                      >
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                          <rect x="2" y="2" width="20" height="20" rx="5" />
-                          <circle cx="12" cy="12" r="5" />
-                          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
-                        </svg>
-                        {siteConfig.instagramHandle}
-                      </a>
-                    </div>
-
-                    {/* WhatsApp */}
-                    <div>
-                      <span style={labelStyle}>WhatsApp</span>
-                      <a
-                        href={siteConfig.whatsapp}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2 text-[#1A1008] hover:text-[#C9A96E] transition-colors no-underline"
-                        style={{
-                          fontFamily: "var(--font-cormorant)",
-                          fontSize: "1.25rem",
-                          letterSpacing: "0.03em",
-                        }}
-                      >
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-                        </svg>
-                        {/* [PLACEHOLDER] Replace number in data.ts → siteConfig.whatsappNumber */}
-                        Message on WhatsApp
-                      </a>
-                    </div>
-
-                    {/* Email */}
-                    <div>
-                      <span style={labelStyle}>Email</span>
-                      <a
-                        href={siteConfig.email}
-                        className="flex items-center gap-2 text-[#1A1008] hover:text-[#C9A96E] transition-colors no-underline"
-                        style={{
-                          fontFamily: "var(--font-cormorant)",
-                          fontSize: "1.25rem",
-                          letterSpacing: "0.03em",
-                        }}
-                      >
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                          <polyline points="22,6 12,13 2,6"/>
-                        </svg>
-                        {/* [PLACEHOLDER] Replace email in data.ts → siteConfig.emailDisplay */}
-                        {siteConfig.emailDisplay}
-                      </a>
-                    </div>
-
-                    {/* Location */}
-                    <div>
-                      <span style={labelStyle}>Location</span>
-                      <div
-                        className="flex items-center gap-2 text-[#1A1008]"
-                        style={{
-                          fontFamily: "var(--font-cormorant)",
-                          fontSize: "1.25rem",
-                          letterSpacing: "0.03em",
-                        }}
-                      >
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                          <circle cx="12" cy="10" r="3"/>
-                        </svg>
-                        {siteConfig.location}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </ScrollReveal>
-
-              {/* Right — Enquiry Form */}
-              <ScrollReveal delay={150} direction="right">
-
-                {submitted ? (
-                  /* Success State */
-                  <div className="flex flex-col items-center justify-center h-full text-center py-20 gap-6">
-                    {/* WhatsApp icon */}
-                    <div
-                      className="w-16 h-16 rounded-full flex items-center justify-center"
-                      style={{ background: "#25D366" }}
-                    >
-                      <svg width="32" height="32" viewBox="0 0 24 24" fill="white">
-                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
-                      </svg>
-                    </div>
-                    <div className="w-12 h-px bg-[#C9A96E] mx-auto" />
-                    <h2
-                      className="text-[#1A1008]"
-                      style={{
-                        fontFamily: "var(--font-cormorant)",
-                        fontSize: "2.5rem",
-                        fontWeight: 300,
-                      }}
-                    >
-                      WhatsApp Opened!
-                    </h2>
-                    <p
-                      className="text-[#3D2B1A] max-w-sm"
-                      style={{ fontFamily: "var(--font-montserrat)", fontSize: "0.82rem", lineHeight: 1.9 }}
-                    >
-                      Your enquiry has been pre-filled in WhatsApp. Just hit <strong>Send</strong> and Ayesha
-                      will get back to you shortly.
-                    </p>
-                    <p
-                      className="text-[#C9A96E]"
-                      style={{ fontFamily: "var(--font-montserrat)", fontSize: "0.7rem", letterSpacing: "0.1em" }}
-                    >
-                      Didn&apos;t open?{" "}
-                      <a
-                        href={siteConfig.whatsapp}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="underline"
-                      >
-                        Click here
-                      </a>
-                    </p>
-                    <div className="flex gap-4 mt-4 flex-wrap justify-center">
-                      <button
-                        onClick={() => setSubmitted(false)}
-                        className="btn-outline"
-                      >
-                        Send Another Enquiry
-                      </button>
-                      <Link href="/" className="btn-primary">Return Home</Link>
-                    </div>
-                  </div>
-                ) : (
-                  /* Enquiry Form */
-                  <form onSubmit={handleSubmit} className="flex flex-col gap-7" noValidate>
-
-                    {/* Heading above form */}
-                    <div className="mb-2">
-                      <h2
-                        className="text-[#1A1008]"
-                        style={{
-                          fontFamily: "var(--font-cormorant)",
-                          fontSize: "2rem",
-                          fontWeight: 300,
-                        }}
-                      >
-                        Send an Enquiry
-                      </h2>
-                      <p
-                        className="text-[#3D2B1A] mt-2"
-                        style={{ fontFamily: "var(--font-montserrat)", fontSize: "0.72rem", lineHeight: 1.7 }}
-                      >
-                        This form will open a pre-filled WhatsApp message directly to Ayesha.
-                      </p>
-                    </div>
-
-                    {/* Full Name */}
-                    <div>
-                      <label htmlFor="name" style={labelStyle}>Full Name *</label>
-                      <input
-                        id="name"
-                        name="name"
-                        type="text"
-                        required
-                        value={form.name}
-                        onChange={handleChange}
-                        placeholder="Your full name"
-                        style={inputStyle}
-                        onFocus={(e) => (e.target.style.borderBottomColor = "#C9A96E")}
-                        onBlur={(e) => (e.target.style.borderBottomColor = "#E5DDD1")}
-                      />
-                    </div>
-
-                    {/* Email */}
-                    <div>
-                      <label htmlFor="email" style={labelStyle}>Email Address</label>
-                      <input
-                        id="email"
-                        name="email"
-                        type="email"
-                        value={form.email}
-                        onChange={handleChange}
-                        placeholder="your@email.com"
-                        style={inputStyle}
-                        onFocus={(e) => (e.target.style.borderBottomColor = "#C9A96E")}
-                        onBlur={(e) => (e.target.style.borderBottomColor = "#E5DDD1")}
-                      />
-                    </div>
-
-                    {/* Phone */}
-                    <div>
-                      <label htmlFor="phone" style={labelStyle}>Phone / WhatsApp *</label>
+                      <label htmlFor="phone" style={labelStyle}>PHONE / WHATSAPP *</label>
                       <input
                         id="phone"
                         name="phone"
@@ -379,124 +247,121 @@ export default function ContactPage() {
                         required
                         value={form.phone}
                         onChange={handleChange}
-                        placeholder="+91 XXXXX XXXXX"
+                        placeholder="+91 98765 43210"
                         style={inputStyle}
-                        onFocus={(e) => (e.target.style.borderBottomColor = "#C9A96E")}
-                        onBlur={(e) => (e.target.style.borderBottomColor = "#E5DDD1")}
+                        onFocus={(e) => (e.target.style.borderBottomColor = "#9E7B3B")}
+                        onBlur={(e) => (e.target.style.borderBottomColor = "#E8E2D6")}
                       />
                     </div>
-
-                    {/* Two columns: Date + Event Type */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
-                      <div>
-                        <label htmlFor="date" style={labelStyle}>Wedding / Event Date</label>
-                        <input
-                          id="date"
-                          name="date"
-                          type="date"
-                          value={form.date}
-                          onChange={handleChange}
-                          style={inputStyle}
-                          onFocus={(e) => (e.target.style.borderBottomColor = "#C9A96E")}
-                          onBlur={(e) => (e.target.style.borderBottomColor = "#E5DDD1")}
-                        />
-                      </div>
-                      <div>
-                        <label htmlFor="eventType" style={labelStyle}>Event Type</label>
-                        <select
-                          id="eventType"
-                          name="eventType"
-                          value={form.eventType}
-                          onChange={handleChange}
-                          style={{ ...inputStyle, cursor: "pointer" }}
-                          onFocus={(e) => (e.target.style.borderBottomColor = "#C9A96E")}
-                          onBlur={(e) => (e.target.style.borderBottomColor = "#E5DDD1")}
-                        >
-                          <option value="">Select event type</option>
-                          {eventTypes.map((t) => (
-                            <option key={t} value={t}>{t}</option>
-                          ))}
-                        </select>
-                      </div>
-                    </div>
-
-                    {/* Venue */}
                     <div>
-                      <label htmlFor="venue" style={labelStyle}>Venue / Location</label>
+                      <label htmlFor="email" style={labelStyle}>EMAIL ADDRESS</label>
                       <input
-                        id="venue"
-                        name="venue"
-                        type="text"
-                        value={form.venue}
+                        id="email"
+                        name="email"
+                        type="email"
+                        value={form.email}
                         onChange={handleChange}
-                        placeholder="City or venue name"
+                        placeholder="you@domain.com"
                         style={inputStyle}
-                        onFocus={(e) => (e.target.style.borderBottomColor = "#C9A96E")}
-                        onBlur={(e) => (e.target.style.borderBottomColor = "#E5DDD1")}
+                        onFocus={(e) => (e.target.style.borderBottomColor = "#9E7B3B")}
+                        onBlur={(e) => (e.target.style.borderBottomColor = "#E8E2D6")}
                       />
                     </div>
+                  </div>
 
-                    {/* Message */}
+                  {/* Date + Event Type Grid */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div>
-                      <label htmlFor="message" style={labelStyle}>Message</label>
-                      <textarea
-                        id="message"
-                        name="message"
-                        rows={4}
-                        value={form.message}
+                      <label htmlFor="date" style={labelStyle}>WEDDING / EVENT DATE *</label>
+                      <input
+                        id="date"
+                        name="date"
+                        type="date"
+                        required
+                        value={form.date}
                         onChange={handleChange}
-                        placeholder="Tell me about your vision, references, or any questions..."
-                        style={{ ...inputStyle, resize: "none" }}
-                        onFocus={(e) => (e.target.style.borderBottomColor = "#C9A96E")}
-                        onBlur={(e) => (e.target.style.borderBottomColor = "#E5DDD1")}
+                        style={inputStyle}
+                        onFocus={(e) => (e.target.style.borderBottomColor = "#9E7B3B")}
+                        onBlur={(e) => (e.target.style.borderBottomColor = "#E8E2D6")}
                       />
                     </div>
-
-                    {/* Submit — WhatsApp style */}
-                    <div className="pt-2">
-                      <button
-                        type="submit"
-                        className="w-full flex items-center justify-center gap-3 transition-all duration-500"
-                        style={{
-                          padding: "1rem 2.5rem",
-                          background: "#25D366",
-                          color: "#fff",
-                          fontFamily: "var(--font-montserrat)",
-                          fontSize: "0.7rem",
-                          fontWeight: 500,
-                          letterSpacing: "0.2em",
-                          textTransform: "uppercase",
-                          border: "none",
-                          cursor: "pointer",
-                        }}
-                        onMouseEnter={(e) => {
-                          (e.currentTarget as HTMLButtonElement).style.background = "#1ebe5d";
-                        }}
-                        onMouseLeave={(e) => {
-                          (e.currentTarget as HTMLButtonElement).style.background = "#25D366";
-                        }}
+                    <div>
+                      <label htmlFor="eventType" style={labelStyle}>SERVICE REQUIRED</label>
+                      <select
+                        id="eventType"
+                        name="eventType"
+                        value={form.eventType}
+                        onChange={handleChange}
+                        style={{ ...inputStyle, cursor: "pointer" }}
+                        onFocus={(e) => (e.target.style.borderBottomColor = "#9E7B3B")}
+                        onBlur={(e) => (e.target.style.borderBottomColor = "#E8E2D6")}
                       >
-                        {/* WhatsApp Icon */}
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="white">
-                          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
-                        </svg>
-                        Send Enquiry via WhatsApp
-                      </button>
-
-                      <p
-                        className="text-center mt-3 text-[#3D2B1A]/50"
-                        style={{ fontFamily: "var(--font-montserrat)", fontSize: "0.62rem", letterSpacing: "0.05em" }}
-                      >
-                        Your details will be pre-filled in WhatsApp — just hit Send.
-                      </p>
+                        <option value="">Select service</option>
+                        {eventTypes.map((t) => (
+                          <option key={t} value={t}>{t}</option>
+                        ))}
+                      </select>
                     </div>
+                  </div>
 
-                  </form>
-                )}
-              </ScrollReveal>
+                  {/* Venue */}
+                  <div>
+                    <label htmlFor="venue" style={labelStyle}>CITY / VENUE LOCATION</label>
+                    <input
+                      id="venue"
+                      name="venue"
+                      type="text"
+                      value={form.venue}
+                      onChange={handleChange}
+                      placeholder="e.g. Pune, JW Marriott / Mumbai"
+                      style={inputStyle}
+                      onFocus={(e) => (e.target.style.borderBottomColor = "#9E7B3B")}
+                      onBlur={(e) => (e.target.style.borderBottomColor = "#E8E2D6")}
+                    />
+                  </div>
+
+                  {/* Notes / Message */}
+                  <div>
+                    <label htmlFor="message" style={labelStyle}>ADDITIONAL REQUIREMENTS / NOTES</label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      rows={3}
+                      value={form.message}
+                      onChange={handleChange}
+                      placeholder="Tell me about your event timings, number of looks, or preferred vibe..."
+                      style={{ ...inputStyle, resize: "none" }}
+                      onFocus={(e) => (e.target.style.borderBottomColor = "#9E7B3B")}
+                      onBlur={(e) => (e.target.style.borderBottomColor = "#E8E2D6")}
+                    />
+                  </div>
+
+                  {/* WhatsApp Action Button */}
+                  <div className="pt-3">
+                    <button
+                      type="submit"
+                      className="w-full flex items-center justify-center gap-3 py-4 text-white font-medium tracking-widest text-xs uppercase rounded transition-all duration-300 shadow-lg hover:shadow-xl cursor-pointer"
+                      style={{
+                        backgroundColor: "#25D366",
+                        fontFamily: "var(--font-montserrat)",
+                      }}
+                    >
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                      </svg>
+                      <span>SEND ENQUIRY VIA WHATSAPP</span>
+                    </button>
+                    <p className="text-center text-[#1A1008]/50 text-[11px] mt-2">
+                      Instant direct connection • Fast response
+                    </p>
+                  </div>
+
+                </form>
+              )}
             </div>
+
           </div>
-        </section>
+        </div>
 
       </main>
       <Footer />

@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import ScrollReveal from "@/components/ScrollReveal";
 
 export const metadata: Metadata = {
   title: "About Ayesha Juthani | Luxury Bridal Makeup Artist",
@@ -15,39 +14,34 @@ export default function AboutPage() {
   return (
     <>
       <Navbar />
-      <main>
+      <main className="bg-[#FAF7F2]">
 
         {/* ─── Hero ─── */}
-        <section className="relative h-[70vh] min-h-[500px] flex items-end overflow-hidden">
+        <section className="relative h-[65vh] min-h-[480px] flex items-end overflow-hidden">
           <div className="absolute inset-0 z-0">
             <Image
-              src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=1920&h=1080&fit=crop&q=80"
-              alt="Ayesha Juthani — Makeup Artist [PLACEHOLDER]"
+              src="/images/hero-bride.jpg"
+              alt="Ayesha Juthani - Luxury Makeup Artist"
               fill
               className="object-cover object-top"
               priority
               sizes="100vw"
             />
-            <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(26,16,8,0.75) 30%, transparent 80%)" }} />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#1A1008]/85 via-[#1A1008]/40 to-transparent" />
           </div>
-          <div className="relative z-10 max-w-[1440px] mx-auto w-full px-8 lg:px-16 pb-16">
+          <div className="relative z-10 max-w-[1440px] mx-auto w-full px-6 sm:px-10 lg:px-14 pb-14">
             <p
-              className="text-[#C9A96E] mb-3"
-              style={{
-                fontFamily: "var(--font-montserrat)",
-                fontSize: "0.6rem",
-                letterSpacing: "0.3em",
-                textTransform: "uppercase",
-              }}
+              className="text-[#9E7B3B] mb-2 uppercase tracking-[0.25em] text-xs font-semibold"
+              style={{ fontFamily: "var(--font-montserrat)" }}
             >
-              The Artist
+              THE ARTIST
             </p>
             <h1
               className="text-[#FAF7F2]"
               style={{
                 fontFamily: "var(--font-cormorant)",
-                fontSize: "clamp(3rem, 7vw, 6rem)",
-                fontWeight: 300,
+                fontSize: "clamp(3rem, 6.5vw, 5.5rem)",
+                fontWeight: 400,
                 lineHeight: 1.05,
               }}
             >
@@ -56,99 +50,102 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* ─── Story ─── */}
-        <section className="py-24 lg:py-32 bg-[#FAF7F2]">
-          <div className="max-w-[1440px] mx-auto px-8 lg:px-16">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+        {/* ─── Story & Portrait ─── */}
+        <section className="py-20 lg:py-28">
+          <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
-              {/* Image */}
-              <ScrollReveal direction="left">
-                <div className="relative" style={{ aspectRatio: "3/4" }}>
-                  <div className="absolute -top-4 -left-4 w-full h-full border border-[#C9A96E]/20" />
-                  <div className="relative z-10 overflow-hidden w-full h-full">
-                    <Image
-                      src="https://images.unsplash.com/photo-1614086138734-f76a50acf7a0?w=700&h=900&fit=crop&q=80"
-                      alt="Ayesha Juthani — Portrait [PLACEHOLDER: replace with Ayesha's actual portrait]"
-                      fill
-                      className="object-cover"
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                    />
-                  </div>
+              {/* Portrait */}
+              <div className="lg:col-span-5 relative">
+                <div className="relative h-[440px] sm:h-[500px] rounded overflow-hidden shadow-2xl">
+                  <Image
+                    src="/images/ayesha-portrait.jpg"
+                    alt="Ayesha Juthani"
+                    fill
+                    className="object-cover object-top"
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                  />
                 </div>
-              </ScrollReveal>
+              </div>
 
-              {/* Text */}
-              <div>
-                <ScrollReveal>
-                  <span className="section-label block mb-4">Her Story</span>
-                </ScrollReveal>
-                <ScrollReveal delay={100}>
-                  <h2
-                    className="text-[#1A1008] mb-8"
+              {/* Story */}
+              <div className="lg:col-span-7 flex flex-col justify-center">
+                <span
+                  className="text-[#9E7B3B] uppercase mb-3 font-semibold text-xs tracking-[0.25em]"
+                  style={{ fontFamily: "var(--font-montserrat)" }}
+                >
+                  HER STORY
+                </span>
+
+                <h2
+                  className="text-[#1A1008] mb-6"
+                  style={{
+                    fontFamily: "var(--font-cormorant)",
+                    fontSize: "clamp(2.4rem, 4vw, 3.8rem)",
+                    fontWeight: 400,
+                    lineHeight: 1.15,
+                  }}
+                >
+                  More Than Makeup,
+                  <br />
+                  It&apos;s <span style={{ color: "#9E7B3B" }}>My Passion.</span>
+                </h2>
+
+                <div className="w-12 h-px bg-[#9E7B3B] mb-8" />
+
+                <p className="text-[#1A1008]/85 mb-5 text-sm sm:text-[15px] leading-relaxed" style={{ fontFamily: "var(--font-montserrat)" }}>
+                  Makeup, for me, has always been more than technique — it is connection. Every bride I sit with carries a unique story, a vision of herself on the most significant day of her life, and my role is simply to translate that vision into something real, comfortable, and timelessly beautiful.
+                </p>
+
+                <p className="text-[#1A1008]/85 mb-8 text-sm sm:text-[15px] leading-relaxed" style={{ fontFamily: "var(--font-montserrat)" }}>
+                  I believe that great makeup should feel effortless on the person wearing it. It should highlight your natural radiance without ever looking masked. With meticulous skin preparation, premium products, and a calm, reassuring presence, I ensure you feel like royalty throughout your wedding celebrations.
+                </p>
+
+                <div>
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center justify-center transition-all duration-300 no-underline text-[#FAF7F2] hover:bg-[#85652D]"
                     style={{
-                      fontFamily: "var(--font-cormorant)",
-                      fontSize: "clamp(2rem, 4vw, 3.5rem)",
-                      fontWeight: 300,
-                      lineHeight: 1.1,
+                      backgroundColor: "#9E7B3B",
+                      padding: "0.85rem 2.2rem",
+                      fontFamily: "var(--font-montserrat)",
+                      fontSize: "0.65rem",
+                      fontWeight: 600,
+                      letterSpacing: "0.2em",
+                      textTransform: "uppercase",
+                      borderRadius: "2px",
                     }}
                   >
-                    More Than Makeup,
-                    <br />
-                    <em style={{ color: "#C9A96E" }}>It&apos;s My Passion.</em>
-                  </h2>
-                </ScrollReveal>
-                <ScrollReveal delay={150}>
-                  <div className="w-8 h-px bg-[#C9A96E] mb-8" />
-                </ScrollReveal>
-                <ScrollReveal delay={200}>
-                  {/* [PLACEHOLDER] Replace with Ayesha's actual biography */}
-                  <p className="text-[#3D2B1A] mb-5" style={{ fontFamily: "var(--font-montserrat)", fontSize: "0.85rem", lineHeight: 2 }}>
-                    Makeup, for me, has always been more than technique — it is connection. Every bride I sit with carries a unique story, a vision of herself on the most significant day of her life, and my role is simply to translate that vision into something real and beautiful.
-                  </p>
-                  <p className="text-[#3D2B1A] mb-5" style={{ fontFamily: "var(--font-montserrat)", fontSize: "0.85rem", lineHeight: 2 }}>
-                    {/* [PLACEHOLDER] Replace with real content */}
-                    I believe that great makeup should feel effortless on the person wearing it. It should complement, not mask. It should photograph beautifully without ever looking &quot;done.&quot; That balance — between artistry and authenticity — is what drives everything I do.
-                  </p>
-                  <p className="text-[#3D2B1A] mb-10" style={{ fontFamily: "var(--font-montserrat)", fontSize: "0.85rem", lineHeight: 2 }}>
-                    {/* [PLACEHOLDER] Replace with real content */}
-                    Whether you are walking into a grand wedding hall or an intimate ceremony, you deserve to look and feel like the most radiant version of yourself. That promise is at the heart of every look I create.
-                  </p>
-                </ScrollReveal>
-                <ScrollReveal delay={300}>
-                  <Link href="/contact" className="btn-outline">
-                    Book Your Date
+                    BOOK YOUR DATE
                   </Link>
-                </ScrollReveal>
+                </div>
               </div>
+
             </div>
           </div>
         </section>
 
-        {/* ─── Philosophy ─── */}
-        <section className="py-24 lg:py-32 bg-[#F0EBE1]">
-          <div className="max-w-[1440px] mx-auto px-8 lg:px-16">
-            <div className="text-center mb-20">
-              <ScrollReveal>
-                <span className="section-label inline-block mb-4">My Philosophy</span>
-              </ScrollReveal>
-              <ScrollReveal delay={100}>
-                <h2
-                  className="text-[#1A1008]"
-                  style={{
-                    fontFamily: "var(--font-cormorant)",
-                    fontSize: "clamp(2rem, 4vw, 3.5rem)",
-                    fontWeight: 300,
-                  }}
-                >
-                  The Approach
-                </h2>
-              </ScrollReveal>
-              <ScrollReveal delay={150}>
-                <div className="w-12 h-px bg-[#C9A96E] mx-auto mt-6" />
-              </ScrollReveal>
+        {/* ─── The Philosophy ─── */}
+        <section className="py-20 bg-[#F0EBE1] border-t border-b border-[#E8E2D6]">
+          <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+            
+            <div className="text-center mb-16">
+              <span className="text-[#9E7B3B] uppercase tracking-[0.25em] text-xs font-semibold block mb-2">MY PHILOSOPHY</span>
+              <h2
+                className="text-[#1A1008]"
+                style={{
+                  fontFamily: "var(--font-cormorant)",
+                  fontSize: "clamp(2rem, 3.5vw, 3rem)",
+                  fontWeight: 400,
+                  letterSpacing: "0.08em",
+                }}
+              >
+                The Approach
+              </h2>
+              <div className="w-12 h-px bg-[#9E7B3B] mx-auto mt-4" />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border-t border-[#E5DDD1]">
+            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#E8E2D6]">
               {[
                 {
                   num: "01",
@@ -158,77 +155,30 @@ export default function AboutPage() {
                 {
                   num: "02",
                   title: "Skin Perfection",
-                  body: "Great makeup begins with great skin prep. I treat every canvas individually, using high-quality products chosen specifically for your skin type and tone.",
+                  body: "Great makeup begins with great skin prep. I treat every canvas individually, using high-quality luxury products tailored specifically to your skin tone and lighting.",
                 },
                 {
                   num: "03",
                   title: "Your Vision",
-                  body: "My goal is never to impose my aesthetic on you — it is to elevate yours. Every look I create is guided by who you are, not a template.",
+                  body: "My goal is never to impose a rigid template on you — it is to elevate your natural beauty so you look and feel completely yourself.",
                 },
               ].map((item, idx) => (
-                <ScrollReveal key={item.num} delay={idx * 120}>
-                  <div className="p-10 border-b md:border-b-0 md:border-r border-[#E5DDD1] flex flex-col gap-5">
-                    <span
-                      className="text-[#C9A96E]"
-                      style={{
-                        fontFamily: "var(--font-montserrat)",
-                        fontSize: "0.55rem",
-                        letterSpacing: "0.3em",
-                      }}
-                    >
-                      {item.num}
-                    </span>
-                    <h3
-                      className="text-[#1A1008]"
-                      style={{
-                        fontFamily: "var(--font-cormorant)",
-                        fontSize: "1.8rem",
-                        fontWeight: 400,
-                      }}
-                    >
-                      {item.title}
-                    </h3>
-                    <div className="w-6 h-px bg-[#C9A96E]" />
-                    <p
-                      className="text-[#3D2B1A]"
-                      style={{
-                        fontFamily: "var(--font-montserrat)",
-                        fontSize: "0.8rem",
-                        lineHeight: 1.9,
-                      }}
-                    >
-                      {item.body}
-                    </p>
-                  </div>
-                </ScrollReveal>
+                <div key={idx} className="p-8 flex flex-col gap-4">
+                  <span className="text-[#9E7B3B] font-semibold text-xs tracking-widest">{item.num}</span>
+                  <h3
+                    className="text-[#1A1008] text-2xl"
+                    style={{ fontFamily: "var(--font-cormorant)" }}
+                  >
+                    {item.title}
+                  </h3>
+                  <p className="text-[#1A1008]/80 text-xs sm:text-sm leading-relaxed" style={{ fontFamily: "var(--font-montserrat)" }}>
+                    {item.body}
+                  </p>
+                </div>
               ))}
             </div>
-          </div>
-        </section>
 
-        {/* ─── Final CTA ─── */}
-        <section className="py-24 lg:py-32 bg-[#FAF7F2] text-center">
-          <ScrollReveal>
-            <span className="section-label inline-block mb-4">Begin Your Journey</span>
-          </ScrollReveal>
-          <ScrollReveal delay={100}>
-            <h2
-              className="text-[#1A1008] mb-8"
-              style={{
-                fontFamily: "var(--font-cormorant)",
-                fontSize: "clamp(2.2rem, 5vw, 4rem)",
-                fontWeight: 300,
-              }}
-            >
-              Let&apos;s Create Your Look
-            </h2>
-          </ScrollReveal>
-          <ScrollReveal delay={200}>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link href="/contact" className="btn-primary">Book Your Date</Link>
-              <Link href="/portfolio" className="btn-outline">View Portfolio</Link>
-            </div>
-          </ScrollReveal>
+          </div>
         </section>
 
       </main>

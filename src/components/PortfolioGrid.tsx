@@ -30,98 +30,76 @@ export default function PortfolioGrid() {
     setLightboxIndex((lightboxIndex + 1) % filtered.length);
   };
 
-  // Height classes for masonry variation
-  const getHeight = (idx: number): string => {
-    const patterns = ["380px", "480px", "420px", "350px", "520px", "400px"];
-    return patterns[idx % patterns.length];
-  };
-
   return (
     <>
-      {/* Category Filter */}
-      <div className="flex flex-wrap items-center justify-center gap-2 md:gap-4 mb-14">
+      {/* Category Filter Tabs */}
+      <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-14">
         {portfolioCategories.map((cat) => (
           <button
             key={cat}
             onClick={() => setActiveCategory(cat)}
-            className="transition-all duration-300"
+            className="transition-all duration-200"
             style={{
               fontFamily: "var(--font-montserrat)",
-              fontSize: "0.58rem",
-              letterSpacing: "0.25em",
+              fontSize: "0.62rem",
+              letterSpacing: "0.2em",
               textTransform: "uppercase",
               fontWeight: 500,
               padding: "0.6rem 1.4rem",
-              border: `1px solid ${activeCategory === cat ? "#C9A96E" : "#E5DDD1"}`,
-              background: activeCategory === cat ? "#C9A96E" : "transparent",
+              border: `1px solid ${activeCategory === cat ? "#9E7B3B" : "#E8E2D6"}`,
+              backgroundColor: activeCategory === cat ? "#9E7B3B" : "transparent",
               color: activeCategory === cat ? "#FAF7F2" : "#1A1008",
+              borderRadius: "2px",
               cursor: "pointer",
             }}
           >
-            {cat === "all" ? "All" : cat.charAt(0).toUpperCase() + cat.slice(1)}
+            {cat === "all" ? "ALL" : cat.toUpperCase()}
           </button>
         ))}
       </div>
 
-      {/* Masonry Grid */}
-      <div className="columns-1 sm:columns-2 lg:columns-3 gap-4 space-y-4">
+      {/* Masonry / Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {filtered.map((item, idx) => (
           <div
             key={item.id}
-            className="relative overflow-hidden group cursor-pointer break-inside-avoid mb-4"
-            style={{ height: getHeight(idx) }}
+            className="group relative h-[380px] sm:h-[420px] rounded overflow-hidden shadow-md cursor-pointer"
             onClick={() => openLightbox(idx)}
             role="button"
             tabIndex={0}
             onKeyDown={(e) => e.key === "Enter" && openLightbox(idx)}
-            aria-label={`View ${item.category} photo`}
+            aria-label={`View ${item.category} look`}
           >
             <Image
               src={item.image}
               alt={item.alt}
               fill
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
+              className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              loading="lazy"
             />
-            {/* Hover overlay */}
+            
+            {/* Hover overlay with label */}
             <div
-              className="absolute inset-0 flex flex-col justify-end p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-              style={{ background: "linear-gradient(to top, rgba(26,16,8,0.7) 0%, transparent 60%)" }}
+              className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6"
             >
               <span
-                style={{
-                  fontFamily: "var(--font-montserrat)",
-                  fontSize: "0.55rem",
-                  letterSpacing: "0.25em",
-                  textTransform: "uppercase",
-                  color: "#C9A96E",
-                }}
+                className="text-[#9E7B3B] text-[11px] font-semibold tracking-widest uppercase mb-1"
+                style={{ fontFamily: "var(--font-montserrat)" }}
               >
                 {item.category}
               </span>
+              <p
+                className="text-[#FAF7F2] text-sm"
+                style={{ fontFamily: "var(--font-cormorant)", fontSize: "1.2rem" }}
+              >
+                {item.alt}
+              </p>
             </div>
           </div>
         ))}
       </div>
 
-      {/* Empty state */}
-      {filtered.length === 0 && (
-        <div className="text-center py-20">
-          <p
-            className="text-[#3D2B1A]"
-            style={{
-              fontFamily: "var(--font-cormorant)",
-              fontSize: "1.5rem",
-              fontWeight: 300,
-            }}
-          >
-            No images in this category yet.
-          </p>
-        </div>
-      )}
-
-      {/* Lightbox */}
+      {/* Lightbox Component */}
       {lightboxIndex !== null && (
         <Lightbox
           items={filtered}

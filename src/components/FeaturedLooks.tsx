@@ -2,134 +2,123 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import ScrollReveal from "./ScrollReveal";
 import { featuredLooks } from "@/lib/data";
 
 export default function FeaturedLooks() {
   return (
-    <section className="py-24 lg:py-32 bg-[#FAF7F2]">
-      <div className="max-w-[1440px] mx-auto px-8 lg:px-16">
+    <section className="py-20 lg:py-28 bg-[#FAF7F2]">
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+        
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          
+          {/* Left Column: Heading & Text (~35% width) */}
+          <div className="lg:col-span-4 flex flex-col justify-center">
+            
+            <span
+              className="text-[#9E7B3B] uppercase mb-4"
+              style={{
+                fontFamily: "var(--font-montserrat)",
+                fontSize: "0.62rem",
+                letterSpacing: "0.22em",
+                fontWeight: 500,
+              }}
+            >
+              FEATURED LOOKS
+            </span>
 
-        {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-8">
-          <div>
-            <ScrollReveal>
-              <span className="section-label block mb-4">Featured Looks</span>
-            </ScrollReveal>
-            <ScrollReveal delay={100}>
-              <h2
-                className="text-[#1A1008]"
-                style={{
-                  fontFamily: "var(--font-cormorant)",
-                  fontSize: "clamp(2.5rem, 5vw, 4.5rem)",
-                  fontWeight: 300,
-                  lineHeight: 1.1,
-                }}
-              >
-                Crafting Looks
-                <br />
-                <em style={{ color: "#C9A96E" }}>as Unique as You.</em>
-              </h2>
-            </ScrollReveal>
-          </div>
-          <ScrollReveal delay={200} direction="left">
-            <div className="max-w-xs">
-              <p
-                className="text-[#3D2B1A] mb-6"
-                style={{
-                  fontFamily: "var(--font-montserrat)",
-                  fontSize: "0.82rem",
-                  lineHeight: 1.8,
-                }}
-              >
-                Every look is a blend of elegance,
-                <br />
-                creativity and your personality.
-              </p>
+            <h2
+              className="text-[#1A1008] mb-6"
+              style={{
+                fontFamily: "var(--font-cormorant)",
+                fontSize: "clamp(2.4rem, 4vw, 3.8rem)",
+                fontWeight: 400,
+                lineHeight: 1.12,
+              }}
+            >
+              Crafting Looks
+              <br />
+              as <span style={{ color: "#9E7B3B" }}>Unique</span> as You.
+            </h2>
+
+            <p
+              className="text-[#1A1008]/80 mb-8 max-w-sm"
+              style={{
+                fontFamily: "var(--font-montserrat)",
+                fontSize: "0.82rem",
+                lineHeight: 1.8,
+              }}
+            >
+              Every look is a blend of elegance, creativity and your personality.
+            </p>
+
+            <div>
               <Link
                 href="/portfolio"
-                className="inline-flex items-center gap-2 text-[#C9A96E] hover:text-[#1A1008] transition-colors duration-300"
+                className="inline-flex items-center gap-2 text-[#9E7B3B] hover:text-[#1A1008] transition-colors duration-200 no-underline font-medium"
                 style={{
                   fontFamily: "var(--font-montserrat)",
-                  fontSize: "0.65rem",
+                  fontSize: "0.68rem",
                   letterSpacing: "0.2em",
                   textTransform: "uppercase",
-                  fontWeight: 500,
-                  textDecoration: "none",
                 }}
               >
-                Explore Portfolio
-                <span className="text-base leading-none">→</span>
+                EXPLORE PORTFOLIO &rarr;
               </Link>
             </div>
-          </ScrollReveal>
-        </div>
 
-        {/* Asymmetric Gallery */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6 items-end">
-          {featuredLooks.map((look, idx) => (
-            <ScrollReveal
-              key={look.id}
-              delay={idx * 120}
-              direction="up"
-            >
+          </div>
+
+          {/* Right Column: 3 Vertical Cards Side-by-Side (~65% width) */}
+          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+            {featuredLooks.map((look) => (
               <div
-                className="group relative img-hover-zoom overflow-hidden cursor-pointer"
-                style={{
-                  // Staggered heights for editorial asymmetric effect
-                  height: idx === 0 ? "clamp(480px, 55vw, 650px)" : idx === 1 ? "clamp(400px, 45vw, 540px)" : "clamp(520px, 60vw, 720px)",
-                  marginTop: idx === 1 ? "3rem" : "0",
-                }}
+                key={look.id}
+                className="group relative h-[380px] sm:h-[420px] lg:h-[460px] rounded overflow-hidden shadow-md cursor-pointer"
               >
+                {/* Image with subtle zoom on hover */}
                 <Image
                   src={look.image}
                   alt={look.alt}
                   fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  loading="lazy"
+                  className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 25vw"
                 />
 
-                {/* Dark overlay on hover */}
-                <div
-                  className="absolute inset-0 bg-[#1A1008] transition-opacity duration-500"
-                  style={{ opacity: 0 }}
-                  onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLDivElement).style.opacity = "0.25";
-                  }}
-                  onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLDivElement).style.opacity = "0";
-                  }}
-                />
+                {/* Subtle dark gradient overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-                {/* Label */}
-                <div className="absolute bottom-6 left-6 z-10">
+                {/* Floating White Center Badge at Bottom (Exact Mockup Match) */}
+                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-[78%] bg-white/95 backdrop-blur-sm py-2.5 px-3 text-center shadow-lg border border-[#E8E2D6] transition-transform duration-300 group-hover:-translate-y-1">
                   <span
-                    className="block text-[#C9A96E]"
+                    className="block text-[#9E7B3B]"
                     style={{
                       fontFamily: "var(--font-montserrat)",
-                      fontSize: "0.55rem",
-                      letterSpacing: "0.25em",
+                      fontSize: "0.58rem",
+                      letterSpacing: "0.22em",
+                      fontWeight: 600,
                     }}
                   >
                     {look.number}
                   </span>
                   <span
-                    className="block text-[#FAF7F2]"
+                    className="block text-[#1A1008] uppercase mt-0.5"
                     style={{
-                      fontFamily: "var(--font-cormorant)",
-                      fontSize: "1.4rem",
-                      fontWeight: 400,
-                      letterSpacing: "0.1em",
+                      fontFamily: "var(--font-montserrat)",
+                      fontSize: "0.62rem",
+                      letterSpacing: "0.2em",
+                      fontWeight: 600,
                     }}
                   >
                     {look.category}
                   </span>
                 </div>
+
               </div>
-            </ScrollReveal>
-          ))}
+            ))}
+          </div>
+
         </div>
+
       </div>
     </section>
   );
