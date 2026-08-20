@@ -125,8 +125,8 @@ export default function Hero() {
 
           <div className="relative w-full h-full lg:absolute lg:inset-0">
             <Image
-              src="https://images.unsplash.com/photo-1614086138734-f76a50acf7a0?w=900&h=1200&fit=crop&q=85"
-              alt="Ayesha Juthani — Luxury Bridal Makeup Artist [PLACEHOLDER: Replace with Ayesha's actual portrait]"
+              src="https://images.unsplash.com/photo-1583001931096-959e9a1a6223?w=900&h=1200&fit=crop&q=85"
+              alt="Indian bridal makeup by Ayesha Juthani [PLACEHOLDER: Replace with Ayesha's actual portrait]"
               fill
               priority
               className="object-cover object-top"

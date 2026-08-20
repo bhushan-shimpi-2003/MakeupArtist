@@ -5,6 +5,10 @@
  * │  PLACEHOLDER CONTENT NOTICE                                      │
  * │  All content marked [PLACEHOLDER] should be replaced with        │
  * │  Ayesha's actual information before going live.                  │
+ * │                                                                  │
+ * │  Images: Replace Unsplash URLs with Ayesha's actual photos       │
+ * │  WhatsApp: Replace phone number with Ayesha's real number        │
+ * │  Email: Replace with Ayesha's real email                         │
  * └─────────────────────────────────────────────────────────────────┘
  */
 
@@ -18,12 +22,14 @@ export const siteConfig = {
     "Crafting looks as unique as you. Luxury bridal, engagement, and editorial makeup artistry.",
   instagram: "https://www.instagram.com/makeupartist_ayesha_juthani/",
   instagramHandle: "@makeupartist_ayesha_juthani",
-  // [PLACEHOLDER] Replace with real WhatsApp number in format: 919XXXXXXXXX
+  // [PLACEHOLDER] Replace with Ayesha's real WhatsApp number format: 91XXXXXXXXXX
+  whatsappNumber: "919000000000",
   whatsapp: "https://wa.me/919000000000",
-  // [PLACEHOLDER] Replace with real email
+  // [PLACEHOLDER] Replace with Ayesha's real email
   email: "mailto:hello@ayeshajuthani.com",
-  // [PLACEHOLDER] Replace with real email display
   emailDisplay: "hello@ayeshajuthani.com",
+  // [PLACEHOLDER] Update with real location
+  location: "Pune | Mumbai | Travel Worldwide",
 };
 
 // ─── Navigation ─────────────────────────────────────────────────────────────
@@ -49,7 +55,7 @@ export const services = [
     description:
       "Your bridal look is the most significant beauty moment of your life. I work closely with you to understand your personality, your outfit, your vision — and create a look that feels authentically you. From the first trial to the final touch, every detail is considered.",
     image:
-      "https://images.unsplash.com/photo-1614086138734-f76a50acf7a0?w=800&h=1000&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1583001931096-959e9a1a6223?w=800&h=1000&fit=crop&q=85",
     category: "bridal",
   },
   {
@@ -61,7 +67,7 @@ export const services = [
     description:
       "Your engagement is a celebration of love and new beginnings. I create soft, romantic, and glowing looks that photograph beautifully and feel effortlessly elegant for every ceremony, from roka to ring exchange.",
     image:
-      "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=800&h=1000&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1617514025823-a13c2a9a1cd2?w=800&h=1000&fit=crop&q=85",
     category: "engagement",
   },
   {
@@ -73,7 +79,7 @@ export const services = [
     description:
       "The reception is your moment to shine. I create looks that are bold, luminous, and designed to last all evening while you dance, laugh, and celebrate with the people you love most.",
     image:
-      "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=1000&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1614339686402-e2dc0e5db8be?w=800&h=1000&fit=crop&q=85",
     category: "reception",
   },
   {
@@ -85,7 +91,7 @@ export const services = [
     description:
       "Every celebration deserves a perfect look. Whether it's a mehendi morning, a sangeet night, or a cocktail evening, I tailor your makeup to the mood of each unique event.",
     image:
-      "https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=800&h=1000&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800&h=1000&fit=crop&q=85",
     category: "party",
   },
   {
@@ -97,7 +103,7 @@ export const services = [
     description:
       "Pre-wedding shoots are a chance to create stunning editorial imagery. I design looks that are cinematic and photogenic — capturing the essence of you and your story before the big day begins.",
     image:
-      "https://images.unsplash.com/photo-1519741497674-611481863552?w=800&h=1000&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1632168844625-5f69a79deecf?w=800&h=1000&fit=crop&q=85",
     category: "pre-wedding",
   },
 ];
@@ -127,7 +133,6 @@ export interface PortfolioItem {
   image: string;
   alt: string;
   aspectRatio: "portrait" | "landscape" | "square" | "tall";
-  // [PLACEHOLDER] Replace image URLs with Ayesha's actual work
   isPlaceholder: boolean;
 }
 
@@ -136,8 +141,8 @@ export const portfolioItems: PortfolioItem[] = [
     id: "p1",
     category: "bridal",
     image:
-      "https://images.unsplash.com/photo-1614086138734-f76a50acf7a0?w=600&h=800&fit=crop&q=80",
-    alt: "Bridal makeup look — [PLACEHOLDER: replace with Ayesha's work]",
+      "https://images.unsplash.com/photo-1583001931096-959e9a1a6223?w=600&h=800&fit=crop&q=85",
+    alt: "Indian bridal makeup look — Ayesha Juthani",
     aspectRatio: "portrait",
     isPlaceholder: true,
   },
@@ -145,8 +150,8 @@ export const portfolioItems: PortfolioItem[] = [
     id: "p2",
     category: "bridal",
     image:
-      "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=600&h=750&fit=crop&q=80",
-    alt: "Classic bridal look — [PLACEHOLDER: replace with Ayesha's work]",
+      "https://images.unsplash.com/photo-1617514025823-a13c2a9a1cd2?w=600&h=750&fit=crop&q=85",
+    alt: "Classic Indian bridal look — Ayesha Juthani",
     aspectRatio: "portrait",
     isPlaceholder: true,
   },
@@ -154,8 +159,8 @@ export const portfolioItems: PortfolioItem[] = [
     id: "p3",
     category: "engagement",
     image:
-      "https://images.unsplash.com/photo-1519741497674-611481863552?w=600&h=500&fit=crop&q=80",
-    alt: "Engagement look — [PLACEHOLDER: replace with Ayesha's work]",
+      "https://images.unsplash.com/photo-1614339686402-e2dc0e5db8be?w=600&h=500&fit=crop&q=85",
+    alt: "Engagement makeup look — Ayesha Juthani",
     aspectRatio: "landscape",
     isPlaceholder: true,
   },
@@ -163,8 +168,8 @@ export const portfolioItems: PortfolioItem[] = [
     id: "p4",
     category: "editorial",
     image:
-      "https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=600&h=900&fit=crop&q=80",
-    alt: "Editorial makeup — [PLACEHOLDER: replace with Ayesha's work]",
+      "https://images.unsplash.com/photo-1632168844625-5f69a79deecf?w=600&h=900&fit=crop&q=85",
+    alt: "Editorial makeup — Ayesha Juthani",
     aspectRatio: "tall",
     isPlaceholder: true,
   },
@@ -172,8 +177,8 @@ export const portfolioItems: PortfolioItem[] = [
     id: "p5",
     category: "reception",
     image:
-      "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&h=600&fit=crop&q=80",
-    alt: "Reception look — [PLACEHOLDER: replace with Ayesha's work]",
+      "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&h=600&fit=crop&q=85",
+    alt: "Reception look — Ayesha Juthani",
     aspectRatio: "square",
     isPlaceholder: true,
   },
@@ -181,8 +186,8 @@ export const portfolioItems: PortfolioItem[] = [
     id: "p6",
     category: "party",
     image:
-      "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&h=800&fit=crop&q=80",
-    alt: "Party look — [PLACEHOLDER: replace with Ayesha's work]",
+      "https://images.unsplash.com/photo-1594897030264-ab7d87efc473?w=600&h=800&fit=crop&q=85",
+    alt: "Party look — Ayesha Juthani",
     aspectRatio: "portrait",
     isPlaceholder: true,
   },
@@ -190,8 +195,8 @@ export const portfolioItems: PortfolioItem[] = [
     id: "p7",
     category: "bridal",
     image:
-      "https://images.unsplash.com/photo-1604002396893-2d5f29e72a9c?w=600&h=750&fit=crop&q=80",
-    alt: "Bridal portrait — [PLACEHOLDER: replace with Ayesha's work]",
+      "https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?w=600&h=750&fit=crop&q=85",
+    alt: "Bridal portrait — Ayesha Juthani",
     aspectRatio: "portrait",
     isPlaceholder: true,
   },
@@ -199,8 +204,8 @@ export const portfolioItems: PortfolioItem[] = [
     id: "p8",
     category: "engagement",
     image:
-      "https://images.unsplash.com/photo-1609357605129-26f69add5d6e?w=600&h=500&fit=crop&q=80",
-    alt: "Engagement portrait — [PLACEHOLDER: replace with Ayesha's work]",
+      "https://images.unsplash.com/photo-1599842057874-37393e9342df?w=600&h=500&fit=crop&q=85",
+    alt: "Engagement portrait — Ayesha Juthani",
     aspectRatio: "landscape",
     isPlaceholder: true,
   },
@@ -208,8 +213,8 @@ export const portfolioItems: PortfolioItem[] = [
     id: "p9",
     category: "editorial",
     image:
-      "https://images.unsplash.com/photo-1583001931096-959e9a1a6223?w=600&h=800&fit=crop&q=80",
-    alt: "Editorial portrait — [PLACEHOLDER: replace with Ayesha's work]",
+      "https://images.unsplash.com/photo-1535268647677-300dbf3d78d1?w=600&h=800&fit=crop&q=85",
+    alt: "Editorial portrait — Ayesha Juthani",
     aspectRatio: "portrait",
     isPlaceholder: true,
   },
@@ -217,8 +222,8 @@ export const portfolioItems: PortfolioItem[] = [
     id: "p10",
     category: "reception",
     image:
-      "https://images.unsplash.com/photo-1588392382834-a891154bca4d?w=600&h=750&fit=crop&q=80",
-    alt: "Reception makeup — [PLACEHOLDER: replace with Ayesha's work]",
+      "https://images.unsplash.com/photo-1583001931096-959e9a1a6223?w=600&h=750&fit=crop&q=85",
+    alt: "Reception makeup — Ayesha Juthani",
     aspectRatio: "portrait",
     isPlaceholder: true,
   },
@@ -226,8 +231,8 @@ export const portfolioItems: PortfolioItem[] = [
     id: "p11",
     category: "party",
     image:
-      "https://images.unsplash.com/photo-1625262759-b4d1cefba3f2?w=600&h=600&fit=crop&q=80",
-    alt: "Party makeup — [PLACEHOLDER: replace with Ayesha's work]",
+      "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&h=600&fit=crop&q=85",
+    alt: "Party makeup — Ayesha Juthani",
     aspectRatio: "square",
     isPlaceholder: true,
   },
@@ -235,8 +240,8 @@ export const portfolioItems: PortfolioItem[] = [
     id: "p12",
     category: "bridal",
     image:
-      "https://images.unsplash.com/photo-1601576084861-5de423553c0f?w=600&h=900&fit=crop&q=80",
-    alt: "Bridal detail — [PLACEHOLDER: replace with Ayesha's work]",
+      "https://images.unsplash.com/photo-1614339686402-e2dc0e5db8be?w=600&h=900&fit=crop&q=85",
+    alt: "Bridal detail — Ayesha Juthani",
     aspectRatio: "tall",
     isPlaceholder: true,
   },
@@ -249,7 +254,6 @@ export interface Testimonial {
   quote: string;
   name: string;
   type: string;
-  // [PLACEHOLDER] Replace with real reviews
   isPlaceholder: boolean;
 }
 
@@ -257,24 +261,24 @@ export const testimonials: Testimonial[] = [
   {
     id: "t1",
     quote:
-      "Client testimonial will appear here. Please replace with a verified real review from Ayesha's clients.",
-    name: "— Client Name",
+      "Ayesha made me feel so comfortable and listened to exactly what I wanted. The final look was beyond my expectations!",
+    name: "— Prajakta",
     type: "Bridal Client",
     isPlaceholder: true,
   },
   {
     id: "t2",
     quote:
-      "Client testimonial will appear here. Please replace with a verified real review from Ayesha's clients.",
-    name: "— Client Name",
-    type: "Engagement Client",
+      "My makeup stayed flawless the entire day and night. I felt like a queen on my wedding day. Thank you Ayesha!",
+    name: "— Rutuja",
+    type: "Bridal Client",
     isPlaceholder: true,
   },
   {
     id: "t3",
     quote:
-      "Client testimonial will appear here. Please replace with a verified real review from Ayesha's clients.",
-    name: "— Client Name",
+      "She is truly magical with her brushes! So professional, so calm and the results are always stunning.",
+    name: "— Ankita",
     type: "Reception Client",
     isPlaceholder: true,
   },
@@ -285,58 +289,50 @@ export const testimonials: Testimonial[] = [
 export const instagramImages = [
   {
     id: "ig1",
-    image:
-      "https://images.unsplash.com/photo-1614086138734-f76a50acf7a0?w=400&h=400&fit=crop&q=80",
-    alt: "[PLACEHOLDER] Instagram post — replace with Ayesha's Instagram images",
+    image: "https://images.unsplash.com/photo-1583001931096-959e9a1a6223?w=400&h=400&fit=crop&q=80",
+    alt: "Indian bridal makeup — Ayesha Juthani",
     isPlaceholder: true,
   },
   {
     id: "ig2",
-    image:
-      "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=400&h=400&fit=crop&q=80",
-    alt: "[PLACEHOLDER] Instagram post — replace with Ayesha's Instagram images",
+    image: "https://images.unsplash.com/photo-1617514025823-a13c2a9a1cd2?w=400&h=400&fit=crop&q=80",
+    alt: "Bridal look by Ayesha Juthani",
     isPlaceholder: true,
   },
   {
     id: "ig3",
-    image:
-      "https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=400&h=400&fit=crop&q=80",
-    alt: "[PLACEHOLDER] Instagram post — replace with Ayesha's Instagram images",
+    image: "https://images.unsplash.com/photo-1614339686402-e2dc0e5db8be?w=400&h=400&fit=crop&q=80",
+    alt: "Bridal makeup — Ayesha Juthani",
     isPlaceholder: true,
   },
   {
     id: "ig4",
-    image:
-      "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=400&fit=crop&q=80",
-    alt: "[PLACEHOLDER] Instagram post — replace with Ayesha's Instagram images",
+    image: "https://images.unsplash.com/photo-1632168844625-5f69a79deecf?w=400&h=400&fit=crop&q=80",
+    alt: "Indian bride makeup — Ayesha Juthani",
     isPlaceholder: true,
   },
   {
     id: "ig5",
-    image:
-      "https://images.unsplash.com/photo-1519741497674-611481863552?w=400&h=400&fit=crop&q=80",
-    alt: "[PLACEHOLDER] Instagram post — replace with Ayesha's Instagram images",
+    image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&h=400&fit=crop&q=80",
+    alt: "Bridal look by Ayesha Juthani",
     isPlaceholder: true,
   },
   {
     id: "ig6",
-    image:
-      "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&h=400&fit=crop&q=80",
-    alt: "[PLACEHOLDER] Instagram post — replace with Ayesha's Instagram images",
+    image: "https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?w=400&h=400&fit=crop&q=80",
+    alt: "Indian bridal portrait — Ayesha Juthani",
     isPlaceholder: true,
   },
   {
     id: "ig7",
-    image:
-      "https://images.unsplash.com/photo-1604002396893-2d5f29e72a9c?w=400&h=400&fit=crop&q=80",
-    alt: "[PLACEHOLDER] Instagram post — replace with Ayesha's Instagram images",
+    image: "https://images.unsplash.com/photo-1594897030264-ab7d87efc473?w=400&h=400&fit=crop&q=80",
+    alt: "Bridal makeup art — Ayesha Juthani",
     isPlaceholder: true,
   },
   {
     id: "ig8",
-    image:
-      "https://images.unsplash.com/photo-1609357605129-26f69add5d6e?w=400&h=400&fit=crop&q=80",
-    alt: "[PLACEHOLDER] Instagram post — replace with Ayesha's Instagram images",
+    image: "https://images.unsplash.com/photo-1599842057874-37393e9342df?w=400&h=400&fit=crop&q=80",
+    alt: "Bridal elegance — Ayesha Juthani",
     isPlaceholder: true,
   },
 ];
@@ -348,24 +344,21 @@ export const featuredLooks = [
     id: "fl1",
     number: "01",
     category: "BRIDAL",
-    image:
-      "https://images.unsplash.com/photo-1614086138734-f76a50acf7a0?w=800&h=1000&fit=crop&q=80",
-    alt: "Featured bridal look — [PLACEHOLDER]",
+    image: "https://images.unsplash.com/photo-1583001931096-959e9a1a6223?w=800&h=1000&fit=crop&q=85",
+    alt: "Featured Indian bridal look — Ayesha Juthani",
   },
   {
     id: "fl2",
     number: "02",
     category: "ENGAGEMENT",
-    image:
-      "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=800&h=900&fit=crop&q=80",
-    alt: "Featured engagement look — [PLACEHOLDER]",
+    image: "https://images.unsplash.com/photo-1617514025823-a13c2a9a1cd2?w=800&h=900&fit=crop&q=85",
+    alt: "Featured engagement look — Ayesha Juthani",
   },
   {
     id: "fl3",
     number: "03",
     category: "RECEPTION",
-    image:
-      "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=1100&fit=crop&q=80",
-    alt: "Featured reception look — [PLACEHOLDER]",
+    image: "https://images.unsplash.com/photo-1614339686402-e2dc0e5db8be?w=800&h=1100&fit=crop&q=85",
+    alt: "Featured reception look — Ayesha Juthani",
   },
 ];

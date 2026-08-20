@@ -112,8 +112,8 @@ export default function BeforeAfterSlider() {
             {/* AFTER image (base layer — full width) */}
             <div className="absolute inset-0">
               <Image
-                src="https://images.unsplash.com/photo-1614086138734-f76a50acf7a0?w=900&h=675&fit=crop&q=80"
-                alt="After makeup transformation [PLACEHOLDER: replace with Ayesha's transformation photo]"
+                src="https://images.unsplash.com/photo-1583001931096-959e9a1a6223?w=900&h=675&fit=crop&q=85"
+                alt="After makeup transformation — Indian bridal look by Ayesha Juthani [PLACEHOLDER]"
                 fill
                 className="object-cover"
                 sizes="(max-width: 900px) 100vw, 900px"
@@ -143,8 +143,8 @@ export default function BeforeAfterSlider() {
             >
               <div className="absolute inset-0" style={{ width: `${(100 / position) * 100}%` }}>
                 <Image
-                  src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=900&h=675&fit=crop&q=80"
-                  alt="Before makeup transformation [PLACEHOLDER: replace with Ayesha's before photo]"
+                  src="https://images.unsplash.com/photo-1617514025823-a13c2a9a1cd2?w=900&h=675&fit=crop&q=85"
+                  alt="Before makeup transformation — natural look [PLACEHOLDER]"
                   fill
                   className="object-cover"
                   sizes="(max-width: 900px) 100vw, 900px"

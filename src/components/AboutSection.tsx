@@ -83,7 +83,7 @@ export default function AboutSection() {
                 style={{ aspectRatio: "3/4", overflow: "hidden" }}
               >
                 <Image
-                  src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=800&h=1000&fit=crop&q=80"
+                  src="https://images.unsplash.com/photo-1617514025823-a13c2a9a1cd2?w=800&h=1000&fit=crop&q=85"
                   alt="Ayesha Juthani — Makeup Artist Portrait [PLACEHOLDER: Replace with Ayesha's actual portrait]"
                   fill
                   className="object-cover"
