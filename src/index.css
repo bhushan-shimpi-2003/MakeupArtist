@@ -5,9 +5,10 @@
 :root {
   --color-ivory: #FAF7F2;
   --color-beige: #F0EBE1;
-  --color-beige-dark: #E8E2D6;
+  --color-beige-dark: #EAE4D9;
   --color-gold: #9E7B3B;
   --color-gold-dark: #85652D;
+  --color-gold-light: #E8D5B0;
   --color-espresso: #1A1008;
 }
 
@@ -32,6 +33,8 @@ body {
 
 h1, h2, h3, h4 {
   font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 300;
+  letter-spacing: -0.01em;
 }
 
 ::selection {
@@ -39,64 +42,39 @@ h1, h2, h3, h4 {
   color: #1A1008;
 }
 
-/* Luxury Image Animations */
-@keyframes fadeInScale {
-  from {
+/* Luxury Editorial Animations */
+@keyframes editorialFadeUp {
+  0% {
     opacity: 0;
-    transform: scale(0.96) translateY(20px);
+    transform: translateY(24px);
   }
-  to {
+  100% {
     opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-@keyframes subtleFloat {
-  0%, 100% {
     transform: translateY(0);
   }
-  50% {
-    transform: translateY(-6px);
-  }
 }
 
-@keyframes pulseGlow {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
-  }
-  50% {
-    box-shadow: 0 0 0 14px rgba(37, 211, 102, 0);
-  }
+.animate-editorial-fade {
+  animation: editorialFadeUp 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.animate-fade-in {
-  animation: fadeInScale 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.animate-float {
-  animation: subtleFloat 6s ease-in-out infinite;
-}
-
-.animate-pulse-glow {
-  animation: pulseGlow 2.5s infinite;
-}
-
-/* Hover shine effect for luxury cards */
-.img-luxury-card {
+/* Ultra-Clean Editorial Image Card (No heavy rounded corners or cheap shadows) */
+.editorial-img-card {
   position: relative;
   overflow: hidden;
-  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 2px;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.img-luxury-card:hover {
+.editorial-img-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 20px 35px -10px rgba(26, 16, 8, 0.18);
+  box-shadow: 0 20px 40px -15px rgba(26, 16, 8, 0.12);
 }
 
-.img-luxury-card img {
-  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+.editorial-img-card img {
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.img-luxury-card:hover img {
-  transform: scale(1.06);
+.editorial-img-card:hover img {
+  transform: scale(1.035);
 }

@@ -51,47 +51,48 @@ export default function AboutSection() {
   }, [updatePosition]);
 
   return (
-    <section className="py-12 lg:py-16 bg-[#FAF7F2]">
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+    <section className="py-20 lg:py-28 bg-[#FAF7F2]">
+      <div className="max-w-[1520px] mx-auto px-6 sm:px-10 lg:px-16">
         
-        {/* 3-Column Unified Section: [About Copy] | [Ayesha Portrait] | [The Transformation Slider] */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
+        {/* 3-Column Unified Section: [About Copy] | [Large Editorial Portrait] | [Prominent Before/After Slider] */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
           {/* Column 1: About Ayesha Copy (~35% width, lg:col-span-4) */}
-          <div className="lg:col-span-4 flex flex-col justify-center pr-0 lg:pr-2">
+          <div className="lg:col-span-4 flex flex-col justify-center pr-0 lg:pr-4">
             <span
-              className="text-[#9E7B3B] uppercase mb-3 font-semibold text-[10px] tracking-[0.22em]"
+              className="text-[#9E7B3B] uppercase mb-4 font-medium text-[11px] tracking-[0.28em]"
             >
               ABOUT AYESHA
             </span>
 
+            {/* Headline ~25% larger */}
             <h2
-              className="text-[#1A1008] mb-5 font-cormorant font-normal leading-[1.12]"
+              className="text-[#1A1008] mb-6 font-cormorant font-light leading-[1.08]"
               style={{
-                fontSize: "clamp(2.2rem, 3.6vw, 3.2rem)",
+                fontSize: "clamp(2.8rem, 4.4vw, 4.4rem)",
               }}
             >
               More Than Makeup,
               <br />
-              It&apos;s <span style={{ color: "#9E7B3B" }}>My Passion.</span>
+              It&apos;s <span style={{ color: "#9E7B3B", fontStyle: "italic", fontWeight: 400 }}>My Passion.</span>
             </h2>
 
             <p
-              className="text-[#1A1008]/85 mb-3 text-xs sm:text-[13px] leading-relaxed"
+              className="text-[#1A1008]/80 mb-4 text-sm leading-relaxed"
             >
-              Makeup is not just about changing how you look, it&apos;s about bringing out the most confident, beautiful version of you.
+              Makeup is not just about changing how you look, it&apos;s about illuminating the most confident, radiant version of yourself.
             </p>
 
             <p
-              className="text-[#1A1008]/85 mb-6 text-xs sm:text-[13px] leading-relaxed"
+              className="text-[#1A1008]/80 mb-8 text-sm leading-relaxed"
             >
-              With a keen eye for detail and a love for perfection, I create timeless, elegant looks that reflect your personality and style.
+              With a meticulous eye for editorial precision and skin-first artistry, I create timeless, bespoke bridal looks designed to last through every emotional moment.
             </p>
 
             <div>
               <Link
                 to="/about"
-                className="inline-flex items-center justify-center transition-all duration-300 no-underline text-[#FAF7F2] hover:bg-[#85652D] text-[10px] font-medium tracking-[0.18em] uppercase py-3 px-8 rounded-[2px] shadow-sm"
+                className="inline-flex items-center justify-center transition-all duration-300 no-underline text-[#FAF7F2] hover:bg-[#85652D] text-[11px] font-medium tracking-[0.22em] uppercase py-3.5 px-8 rounded-[1px] shadow-sm"
                 style={{ backgroundColor: "#9E7B3B" }}
               >
                 KNOW MY JOURNEY
@@ -99,9 +100,9 @@ export default function AboutSection() {
             </div>
           </div>
 
-          {/* Column 2: Ayesha Portrait (~28% width, lg:col-span-3) */}
+          {/* Column 2: Larger Editorial Studio Portrait (~28% width, lg:col-span-3) */}
           <div className="lg:col-span-3 flex items-center justify-center">
-            <div className="img-luxury-card relative w-full h-[340px] sm:h-[380px] lg:h-[410px] rounded overflow-hidden shadow-md">
+            <div className="editorial-img-card relative w-full h-[420px] sm:h-[480px] lg:h-[560px] rounded-[2px] overflow-hidden shadow-md">
               <img
                 src="/images/ayesha-portrait.jpg"
                 alt="Ayesha Juthani Portrait"
@@ -110,22 +111,25 @@ export default function AboutSection() {
             </div>
           </div>
 
-          {/* Column 3: The Transformation Before/After (~37% width, lg:col-span-5) */}
+          {/* Column 3: The Transformation Before/After with Highly Visible Handle (~37% width, lg:col-span-5) */}
           <div className="lg:col-span-5 flex flex-col justify-center pl-0 lg:pl-4">
             
             {/* Header above slider */}
-            <div className="mb-3 text-center sm:text-left">
+            <div className="mb-4 flex items-center justify-between">
               <span
-                className="text-[#1A1008] uppercase tracking-[0.2em] font-medium text-xs"
+                className="text-[#1A1008] uppercase tracking-[0.24em] font-medium text-xs"
               >
                 THE TRANSFORMATION
               </span>
+              <span className="text-[#9E7B3B] text-[10px] tracking-widest uppercase font-medium">
+                Drag to Compare
+              </span>
             </div>
 
-            {/* Interactive Before/After Slider */}
+            {/* Interactive Before/After Slider — Enlarged and More Impactful */}
             <div
               ref={containerRef}
-              className="relative select-none cursor-ew-resize overflow-hidden rounded shadow-lg w-full h-[260px] sm:h-[300px] lg:h-[340px] transition-shadow duration-500 hover:shadow-2xl"
+              className="relative select-none cursor-ew-resize overflow-hidden rounded-[2px] shadow-md w-full h-[320px] sm:h-[380px] lg:h-[460px] border border-[#EAE4D9]"
               onMouseDown={onMouseDown}
               onTouchStart={onTouchStart}
             >
@@ -139,7 +143,7 @@ export default function AboutSection() {
                 />
                 {/* AFTER label badge */}
                 <div
-                  className="absolute top-4 right-4 z-10 bg-white/85 backdrop-blur-sm px-2.5 py-1 text-[#1A1008] text-[10px] font-semibold tracking-widest uppercase border border-white/60 shadow-sm"
+                  className="absolute top-4 right-4 z-10 bg-white/95 backdrop-blur-md px-3 py-1.5 text-[#1A1008] text-[10px] font-medium tracking-widest uppercase border border-[#EAE4D9] shadow-sm"
                 >
                   AFTER
                 </div>
@@ -157,19 +161,19 @@ export default function AboutSection() {
                   <img
                     src="/images/transformation.jpg"
                     alt="Transformation Before"
-                    className="w-full h-full object-cover object-center filter grayscale-[30%] brightness-[92%] pointer-events-none"
+                    className="w-full h-full object-cover object-center filter grayscale-[35%] brightness-[92%] pointer-events-none"
                     draggable={false}
                   />
                 </div>
                 {/* BEFORE label badge */}
                 <div
-                  className="absolute top-4 left-4 z-10 bg-white/85 backdrop-blur-sm px-2.5 py-1 text-[#1A1008] text-[10px] font-semibold tracking-widest uppercase border border-white/60 shadow-sm"
+                  className="absolute top-4 left-4 z-10 bg-white/95 backdrop-blur-md px-3 py-1.5 text-[#1A1008] text-[10px] font-medium tracking-widest uppercase border border-[#EAE4D9] shadow-sm"
                 >
                   BEFORE
                 </div>
               </div>
 
-              {/* Central Divider Handle with (< >) circle */}
+              {/* Central Divider Handle with High-Visibility Gold/White Grip */}
               <div
                 className="absolute top-0 bottom-0 z-20 flex items-center justify-center pointer-events-none"
                 style={{
@@ -177,13 +181,14 @@ export default function AboutSection() {
                   transform: "translateX(-50%)",
                 }}
               >
-                {/* Line */}
-                <div className="absolute top-0 bottom-0 w-[1.5px] bg-white shadow" />
-                {/* Handle Circle */}
+                {/* Crisp Vertical Line */}
+                <div className="absolute top-0 bottom-0 w-[2px] bg-white shadow-[0_0_8px_rgba(0,0,0,0.4)]" />
+                
+                {/* Prominent Circular Slider Handle */}
                 <div
-                  className="relative w-8 h-8 rounded-full bg-white border border-[#9E7B3B] shadow-md flex items-center justify-center text-[#9E7B3B] text-xs font-bold pointer-events-auto cursor-ew-resize transition-transform duration-200 hover:scale-115"
+                  className="relative w-10 h-10 rounded-full bg-white border-2 border-[#9E7B3B] shadow-[0_4px_16px_rgba(26,16,8,0.35)] flex items-center justify-center text-[#9E7B3B] pointer-events-auto cursor-ew-resize transition-transform duration-200 hover:scale-115"
                 >
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9E7B3B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M8 18l-6-6 6-6M16 6l6 6-6 6" />
                   </svg>
                 </div>
