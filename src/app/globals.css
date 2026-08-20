@@ -1,26 +1,326 @@
 @import "tailwindcss";
 
+/* =====================================================
+   AYESHA JUTHANI — Luxury Makeup Artist
+   Custom Design System (Tailwind v4 CSS Config)
+   ===================================================== */
+
+@theme {
+  /* --- Color Palette --- */
+  --color-ivory: #FAF7F2;
+  --color-beige: #F0EBE1;
+  --color-beige-dark: #E5DDD1;
+  --color-champagne: #C9A96E;
+  --color-champagne-light: #E8D5B0;
+  --color-champagne-dark: #A8843E;
+  --color-espresso: #1A1008;
+  --color-espresso-light: #3D2B1A;
+  --color-dusty-rose: #D4A09A;
+  --color-dusty-rose-light: #EDD5D2;
+  --color-white: #FFFFFF;
+
+  /* --- Typography --- */
+  --font-cormorant: "Cormorant Garamond", "Georgia", serif;
+  --font-montserrat: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+
+  /* --- Spacing --- */
+  --spacing-section: 6rem;
+  --spacing-section-sm: 4rem;
+
+  /* --- Transitions --- */
+  --transition-luxury: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* =====================================================
+   BASE STYLES
+   ===================================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #FAF7F2;
+  --foreground: #1A1008;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-ivory);
+  color: var(--color-espresso);
+  font-family: var(--font-montserrat);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* =====================================================
+   TYPOGRAPHY
+   ===================================================== */
+
+.font-cormorant {
+  font-family: var(--font-cormorant);
+}
+
+.font-montserrat {
+  font-family: var(--font-montserrat);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-cormorant);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+}
+
+/* =====================================================
+   LUXURY UTILITY CLASSES
+   ===================================================== */
+
+.text-champagne { color: var(--color-champagne); }
+.text-espresso { color: var(--color-espresso); }
+.text-ivory { color: var(--color-ivory); }
+.text-dusty-rose { color: var(--color-dusty-rose); }
+
+.bg-ivory { background-color: var(--color-ivory); }
+.bg-beige { background-color: var(--color-beige); }
+.bg-champagne { background-color: var(--color-champagne); }
+.bg-espresso { background-color: var(--color-espresso); }
+
+.border-champagne { border-color: var(--color-champagne); }
+.border-champagne-light { border-color: var(--color-champagne-light); }
+
+/* =====================================================
+   SECTION TRACKING / LETTER SPACING
+   ===================================================== */
+
+.tracking-widest-luxury {
+  letter-spacing: 0.25em;
+}
+
+.tracking-wider-luxury {
+  letter-spacing: 0.15em;
+}
+
+/* =====================================================
+   BUTTON STYLES
+   ===================================================== */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2.5rem;
+  background-color: var(--color-espresso);
+  color: var(--color-ivory);
+  font-family: var(--font-montserrat);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--color-espresso);
+  transition: var(--transition-luxury);
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-champagne);
+  border-color: var(--color-champagne);
+  color: var(--color-ivory);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2.5rem;
+  background-color: transparent;
+  color: var(--color-espresso);
+  font-family: var(--font-montserrat);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--color-espresso);
+  transition: var(--transition-luxury);
+  cursor: pointer;
+}
+
+.btn-outline:hover {
+  background-color: var(--color-espresso);
+  color: var(--color-ivory);
+}
+
+.btn-outline-ivory {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2.5rem;
+  background-color: transparent;
+  color: var(--color-ivory);
+  font-family: var(--font-montserrat);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--color-ivory);
+  transition: var(--transition-luxury);
+  cursor: pointer;
+}
+
+.btn-outline-ivory:hover {
+  background-color: var(--color-ivory);
+  color: var(--color-espresso);
+}
+
+/* =====================================================
+   SCROLL REVEAL BASE
+   ===================================================== */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =====================================================
+   IMAGE HOVER
+   ===================================================== */
+
+.img-hover-zoom {
+  overflow: hidden;
+}
+
+.img-hover-zoom img {
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.img-hover-zoom:hover img {
+  transform: scale(1.05);
+}
+
+/* =====================================================
+   DIVIDER
+   ===================================================== */
+
+.divider-champagne {
+  width: 3rem;
+  height: 1px;
+  background-color: var(--color-champagne);
+  display: block;
+}
+
+/* =====================================================
+   SECTION LABEL
+   ===================================================== */
+
+.section-label {
+  font-family: var(--font-montserrat);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-champagne);
+}
+
+/* =====================================================
+   LIGHTBOX
+   ===================================================== */
+
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 16, 8, 0.95);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =====================================================
+   MOBILE MENU
+   ===================================================== */
+
+.mobile-menu-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: var(--color-espresso);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =====================================================
+   BEFORE/AFTER SLIDER
+   ===================================================== */
+
+.slider-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--color-ivory);
+  cursor: ew-resize;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slider-handle-circle {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--color-ivory);
+  border: 2px solid var(--color-champagne);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-espresso);
+  font-size: 0.7rem;
+  font-weight: 600;
+  user-select: none;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+/* =====================================================
+   CUSTOM SCROLLBAR
+   ===================================================== */
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-beige);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-champagne);
+  border-radius: 2px;
+}
+
+/* =====================================================
+   SELECTION
+   ===================================================== */
+
+::selection {
+  background-color: var(--color-champagne-light);
+  color: var(--color-espresso);
 }
