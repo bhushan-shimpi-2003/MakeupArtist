@@ -32,11 +32,11 @@ export default function Hero() {
             </span>
           </div>
 
-          {/* Action Buttons — Minimal luxury aesthetic */}
-          <div className="flex flex-wrap items-center gap-4 mb-12">
+          {/* Action Buttons — Single Horizontal Line on All Screens */}
+          <div className="flex flex-row items-center gap-3 sm:gap-4 mb-8 sm:mb-12 w-full max-w-sm sm:max-w-none">
             <Link
               to="/portfolio"
-              className="inline-flex items-center justify-center transition-all duration-300 no-underline text-[#FAF7F2] hover:bg-[#85652D] text-[11px] font-medium tracking-[0.22em] uppercase py-3.5 px-8 rounded-[1px] shadow-sm"
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center transition-all duration-300 no-underline text-[#FAF7F2] hover:bg-[#85652D] text-[10px] sm:text-[11px] font-medium tracking-[0.16em] sm:tracking-[0.22em] uppercase py-3 sm:py-3.5 px-3 sm:px-8 rounded-[1px] shadow-sm text-center whitespace-nowrap"
               style={{ backgroundColor: "#9E7B3B" }}
             >
               VIEW MY WORK
@@ -44,7 +44,7 @@ export default function Hero() {
 
             <Link
               to="/contact"
-              className="inline-flex items-center justify-center transition-all duration-300 no-underline text-[#9E7B3B] hover:bg-[#9E7B3B] hover:text-[#FAF7F2] text-[11px] font-medium tracking-[0.22em] uppercase py-3.5 px-8 rounded-[1px] border border-[#9E7B3B] bg-transparent"
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center transition-all duration-300 no-underline text-[#9E7B3B] hover:bg-[#9E7B3B] hover:text-[#FAF7F2] text-[10px] sm:text-[11px] font-medium tracking-[0.16em] sm:tracking-[0.22em] uppercase py-3 sm:py-3.5 px-3 sm:px-8 rounded-[1px] border border-[#9E7B3B] bg-transparent text-center whitespace-nowrap"
             >
               BOOK YOUR DATE
             </Link>
