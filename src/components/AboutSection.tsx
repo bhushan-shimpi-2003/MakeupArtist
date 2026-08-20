@@ -51,7 +51,7 @@ export default function AboutSection() {
   }, [updatePosition]);
 
   return (
-    <section className="py-20 lg:py-28 bg-[#FAF7F2]">
+    <section className="py-12 lg:py-16 bg-[#FAF7F2]">
       <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
         
         {/* 3-Column Unified Section: [About Copy] | [Ayesha Portrait] | [The Transformation Slider] */}
@@ -66,9 +66,9 @@ export default function AboutSection() {
             </span>
 
             <h2
-              className="text-[#1A1008] mb-6 font-cormorant font-normal leading-[1.12]"
+              className="text-[#1A1008] mb-5 font-cormorant font-normal leading-[1.12]"
               style={{
-                fontSize: "clamp(2.3rem, 3.8vw, 3.4rem)",
+                fontSize: "clamp(2.2rem, 3.6vw, 3.2rem)",
               }}
             >
               More Than Makeup,
@@ -77,13 +77,13 @@ export default function AboutSection() {
             </h2>
 
             <p
-              className="text-[#1A1008]/85 mb-4 text-xs sm:text-[13px] leading-relaxed"
+              className="text-[#1A1008]/85 mb-3 text-xs sm:text-[13px] leading-relaxed"
             >
               Makeup is not just about changing how you look, it&apos;s about bringing out the most confident, beautiful version of you.
             </p>
 
             <p
-              className="text-[#1A1008]/85 mb-8 text-xs sm:text-[13px] leading-relaxed"
+              className="text-[#1A1008]/85 mb-6 text-xs sm:text-[13px] leading-relaxed"
             >
               With a keen eye for detail and a love for perfection, I create timeless, elegant looks that reflect your personality and style.
             </p>
@@ -91,7 +91,7 @@ export default function AboutSection() {
             <div>
               <Link
                 to="/about"
-                className="inline-flex items-center justify-center transition-all duration-300 no-underline text-[#FAF7F2] hover:bg-[#85652D] text-[10px] font-medium tracking-[0.18em] uppercase py-3 px-8 rounded-[2px]"
+                className="inline-flex items-center justify-center transition-all duration-300 no-underline text-[#FAF7F2] hover:bg-[#85652D] text-[10px] font-medium tracking-[0.18em] uppercase py-3 px-8 rounded-[2px] shadow-sm"
                 style={{ backgroundColor: "#9E7B3B" }}
               >
                 KNOW MY JOURNEY
@@ -101,7 +101,7 @@ export default function AboutSection() {
 
           {/* Column 2: Ayesha Portrait (~28% width, lg:col-span-3) */}
           <div className="lg:col-span-3 flex items-center justify-center">
-            <div className="relative w-full h-[360px] sm:h-[420px] lg:h-[450px] rounded overflow-hidden shadow-md">
+            <div className="img-luxury-card relative w-full h-[340px] sm:h-[380px] lg:h-[410px] rounded overflow-hidden shadow-md">
               <img
                 src="/images/ayesha-portrait.jpg"
                 alt="Ayesha Juthani Portrait"
@@ -114,7 +114,7 @@ export default function AboutSection() {
           <div className="lg:col-span-5 flex flex-col justify-center pl-0 lg:pl-4">
             
             {/* Header above slider */}
-            <div className="mb-4 text-center sm:text-left">
+            <div className="mb-3 text-center sm:text-left">
               <span
                 className="text-[#1A1008] uppercase tracking-[0.2em] font-medium text-xs"
               >
@@ -125,7 +125,7 @@ export default function AboutSection() {
             {/* Interactive Before/After Slider */}
             <div
               ref={containerRef}
-              className="relative select-none cursor-ew-resize overflow-hidden rounded shadow-lg w-full h-[280px] sm:h-[340px] lg:h-[380px]"
+              className="relative select-none cursor-ew-resize overflow-hidden rounded shadow-lg w-full h-[260px] sm:h-[300px] lg:h-[340px] transition-shadow duration-500 hover:shadow-2xl"
               onMouseDown={onMouseDown}
               onTouchStart={onTouchStart}
             >
@@ -139,7 +139,7 @@ export default function AboutSection() {
                 />
                 {/* AFTER label badge */}
                 <div
-                  className="absolute top-4 right-4 z-10 bg-white/80 backdrop-blur-sm px-2.5 py-1 text-[#1A1008] text-[10px] font-semibold tracking-widest uppercase border border-white/60 shadow-sm"
+                  className="absolute top-4 right-4 z-10 bg-white/85 backdrop-blur-sm px-2.5 py-1 text-[#1A1008] text-[10px] font-semibold tracking-widest uppercase border border-white/60 shadow-sm"
                 >
                   AFTER
                 </div>
@@ -163,7 +163,7 @@ export default function AboutSection() {
                 </div>
                 {/* BEFORE label badge */}
                 <div
-                  className="absolute top-4 left-4 z-10 bg-white/80 backdrop-blur-sm px-2.5 py-1 text-[#1A1008] text-[10px] font-semibold tracking-widest uppercase border border-white/60 shadow-sm"
+                  className="absolute top-4 left-4 z-10 bg-white/85 backdrop-blur-sm px-2.5 py-1 text-[#1A1008] text-[10px] font-semibold tracking-widest uppercase border border-white/60 shadow-sm"
                 >
                   BEFORE
                 </div>
@@ -181,7 +181,7 @@ export default function AboutSection() {
                 <div className="absolute top-0 bottom-0 w-[1.5px] bg-white shadow" />
                 {/* Handle Circle */}
                 <div
-                  className="relative w-8 h-8 rounded-full bg-white border border-[#9E7B3B] shadow-md flex items-center justify-center text-[#9E7B3B] text-xs font-bold pointer-events-auto cursor-ew-resize"
+                  className="relative w-8 h-8 rounded-full bg-white border border-[#9E7B3B] shadow-md flex items-center justify-center text-[#9E7B3B] text-xs font-bold pointer-events-auto cursor-ew-resize transition-transform duration-200 hover:scale-115"
                 >
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                     <path d="M8 18l-6-6 6-6M16 6l6 6-6 6" />

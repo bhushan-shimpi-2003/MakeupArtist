@@ -18,7 +18,7 @@ export default function FloatingWhatsApp() {
         href={waUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-2xl hover:scale-110 transition-transform duration-300 focus:outline-none focus:ring-4 focus:ring-[#25D366]/40"
+        className="w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-2xl hover:scale-110 animate-pulse-glow transition-transform duration-300 focus:outline-none focus:ring-4 focus:ring-[#25D366]/40"
         aria-label="Chat on WhatsApp"
       >
         <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">

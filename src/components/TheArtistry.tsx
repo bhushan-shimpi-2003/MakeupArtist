@@ -52,11 +52,11 @@ const artistryItems = [
 
 export default function TheArtistry() {
   return (
-    <section className="py-20 lg:py-24 bg-[#FAF7F2] border-t border-b border-[#E8E2D6]">
+    <section className="py-12 lg:py-16 bg-[#FAF7F2] border-t border-b border-[#E8E2D6]">
       <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
         
         {/* Section Heading */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-12">
           <h2
             className="text-[#1A1008] uppercase tracking-[0.25em] font-cormorant text-3xl sm:text-4xl font-normal"
             style={{ letterSpacing: "0.22em" }}
@@ -66,21 +66,21 @@ export default function TheArtistry() {
           <div className="w-12 h-px bg-[#9E7B3B] mx-auto mt-4" />
         </div>
 
-        {/* 4 Columns Side-by-Side with divider lines */}
+        {/* 4 Columns Side-by-Side with divider lines & hover micro-animations */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E8E2D6]">
           {artistryItems.map((item, idx) => (
             <div
               key={idx}
-              className="px-6 lg:px-8 py-8 sm:py-4 flex flex-col items-center text-center group transition-colors duration-300"
+              className="px-6 lg:px-8 py-6 sm:py-3 flex flex-col items-center text-center group transition-all duration-300 hover:bg-[#F0EBE1]/60 rounded"
             >
-              {/* Gold Line Art Icon */}
-              <div className="mb-5 flex items-center justify-center h-10 w-10 text-[#9E7B3B] transition-transform duration-300 group-hover:scale-110">
+              {/* Gold Line Art Icon with subtle hover scale & rotation */}
+              <div className="mb-4 flex items-center justify-center h-10 w-10 text-[#9E7B3B] transition-transform duration-500 group-hover:scale-115 group-hover:-rotate-3">
                 {item.icon}
               </div>
 
               {/* Title */}
               <h3
-                className="text-[#1A1008] uppercase mb-4 text-sm font-semibold tracking-[0.18em]"
+                className="text-[#1A1008] uppercase mb-3 text-sm font-semibold tracking-[0.18em]"
               >
                 {item.title}
               </h3>

@@ -3,13 +3,13 @@ import { siteConfig } from "../lib/data";
 
 export default function BookingCTA() {
   return (
-    <section className="relative bg-[#342416] text-[#FAF7F2] py-16 lg:py-24 overflow-hidden">
+    <section className="relative bg-[#342416] text-[#FAF7F2] py-12 lg:py-16 overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
         
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           
-          {/* Left Column: Bridal Portrait (~40% width, lg:col-span-5) */}
-          <div className="lg:col-span-5 relative h-[380px] sm:h-[450px] lg:h-[480px] rounded overflow-hidden shadow-2xl">
+          {/* Left Column: Bridal Portrait with Animation (~40% width, lg:col-span-5) */}
+          <div className="lg:col-span-5 img-luxury-card relative h-[340px] sm:h-[400px] lg:h-[430px] rounded overflow-hidden shadow-2xl">
             <img
               src="/images/cta-bride.jpg"
               alt="Bridal Beauty - Ayesha Juthani"
@@ -25,16 +25,16 @@ export default function BookingCTA() {
           </div>
 
           {/* Right Column: CTA Copy + Actions + Contacts (~60% width, lg:col-span-7) */}
-          <div className="lg:col-span-7 flex flex-col justify-center pl-0 lg:pl-6">
+          <div className="lg:col-span-7 flex flex-col justify-center pl-0 lg:pl-4">
             
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-center">
               
               {/* Left Sub-column: Main CTA Text (~65% of right) */}
               <div className="md:col-span-8 flex flex-col">
                 <h2
-                  className="text-[#FAF7F2] uppercase mb-4 font-cormorant font-normal leading-[1.12] tracking-wider"
+                  className="text-[#FAF7F2] uppercase mb-3 font-cormorant font-normal leading-[1.12] tracking-wider"
                   style={{
-                    fontSize: "clamp(2.2rem, 3.8vw, 3.4rem)",
+                    fontSize: "clamp(2rem, 3.4vw, 3.1rem)",
                   }}
                 >
                   YOUR WEDDING DAY
@@ -45,7 +45,7 @@ export default function BookingCTA() {
                 </h2>
 
                 <p
-                  className="text-[#FAF7F2]/80 text-xs sm:text-sm mb-8"
+                  className="text-[#FAF7F2]/80 text-xs sm:text-sm mb-6"
                 >
                   Let&apos;s create your signature look.
                 </p>
@@ -53,7 +53,7 @@ export default function BookingCTA() {
                 <div>
                   <Link
                     to="/contact"
-                    className="inline-flex items-center justify-center transition-all duration-300 no-underline text-[#FAF7F2] hover:bg-[#85652D] text-[11px] font-semibold tracking-[0.2em] uppercase py-3.5 px-9 rounded-[2px] shadow-lg"
+                    className="inline-flex items-center justify-center transition-all duration-300 no-underline text-[#FAF7F2] hover:bg-[#85652D] hover:shadow-xl text-[11px] font-semibold tracking-[0.2em] uppercase py-3 px-8 rounded-[2px] shadow-lg"
                     style={{ backgroundColor: "#9E7B3B" }}
                   >
                     CHECK AVAILABILITY
@@ -62,7 +62,7 @@ export default function BookingCTA() {
               </div>
 
               {/* Right Sub-column: Contact Items (~35% of right) */}
-              <div className="md:col-span-4 flex flex-col gap-5 pt-4 md:pt-0 md:border-l border-white/15 md:pl-6">
+              <div className="md:col-span-4 flex flex-col gap-4 pt-3 md:pt-0 md:border-l border-white/15 md:pl-6">
                 
                 {/* Instagram */}
                 <a
