@@ -1,6 +1,4 @@
-"use client";
-
-import { siteConfig } from "@/lib/data";
+import { siteConfig } from "../lib/data";
 
 export default function FloatingWhatsApp() {
   const message = encodeURIComponent(

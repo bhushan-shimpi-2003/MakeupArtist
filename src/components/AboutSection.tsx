@@ -1,8 +1,5 @@
-"use client";
-
 import { useState, useRef, useCallback, useEffect } from "react";
-import Image from "next/image";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 
 export default function AboutSection() {
   const [sliderPos, setSliderPos] = useState(50);
@@ -63,23 +60,15 @@ export default function AboutSection() {
           {/* Column 1: About Ayesha Copy (~35% width, lg:col-span-4) */}
           <div className="lg:col-span-4 flex flex-col justify-center pr-0 lg:pr-2">
             <span
-              className="text-[#9E7B3B] uppercase mb-3 font-semibold"
-              style={{
-                fontFamily: "var(--font-montserrat)",
-                fontSize: "0.62rem",
-                letterSpacing: "0.22em",
-              }}
+              className="text-[#9E7B3B] uppercase mb-3 font-semibold text-[10px] tracking-[0.22em]"
             >
               ABOUT AYESHA
             </span>
 
             <h2
-              className="text-[#1A1008] mb-6"
+              className="text-[#1A1008] mb-6 font-cormorant font-normal leading-[1.12]"
               style={{
-                fontFamily: "var(--font-cormorant)",
                 fontSize: "clamp(2.3rem, 3.8vw, 3.4rem)",
-                fontWeight: 400,
-                lineHeight: 1.12,
               }}
             >
               More Than Makeup,
@@ -88,41 +77,22 @@ export default function AboutSection() {
             </h2>
 
             <p
-              className="text-[#1A1008]/85 mb-4"
-              style={{
-                fontFamily: "var(--font-montserrat)",
-                fontSize: "0.78rem",
-                lineHeight: 1.8,
-              }}
+              className="text-[#1A1008]/85 mb-4 text-xs sm:text-[13px] leading-relaxed"
             >
               Makeup is not just about changing how you look, it&apos;s about bringing out the most confident, beautiful version of you.
             </p>
 
             <p
-              className="text-[#1A1008]/85 mb-8"
-              style={{
-                fontFamily: "var(--font-montserrat)",
-                fontSize: "0.78rem",
-                lineHeight: 1.8,
-              }}
+              className="text-[#1A1008]/85 mb-8 text-xs sm:text-[13px] leading-relaxed"
             >
               With a keen eye for detail and a love for perfection, I create timeless, elegant looks that reflect your personality and style.
             </p>
 
             <div>
               <Link
-                href="/about"
-                className="inline-flex items-center justify-center transition-all duration-300 no-underline text-[#FAF7F2] hover:bg-[#85652D]"
-                style={{
-                  backgroundColor: "#9E7B3B",
-                  padding: "0.75rem 2rem",
-                  fontFamily: "var(--font-montserrat)",
-                  fontSize: "0.62rem",
-                  fontWeight: 500,
-                  letterSpacing: "0.18em",
-                  textTransform: "uppercase",
-                  borderRadius: "2px",
-                }}
+                to="/about"
+                className="inline-flex items-center justify-center transition-all duration-300 no-underline text-[#FAF7F2] hover:bg-[#85652D] text-[10px] font-medium tracking-[0.18em] uppercase py-3 px-8 rounded-[2px]"
+                style={{ backgroundColor: "#9E7B3B" }}
               >
                 KNOW MY JOURNEY
               </Link>
@@ -132,12 +102,10 @@ export default function AboutSection() {
           {/* Column 2: Ayesha Portrait (~28% width, lg:col-span-3) */}
           <div className="lg:col-span-3 flex items-center justify-center">
             <div className="relative w-full h-[360px] sm:h-[420px] lg:h-[450px] rounded overflow-hidden shadow-md">
-              <Image
+              <img
                 src="/images/ayesha-portrait.jpg"
                 alt="Ayesha Juthani Portrait"
-                fill
-                className="object-cover object-top"
-                sizes="(max-width: 1024px) 50vw, 25vw"
+                className="w-full h-full object-cover object-top"
               />
             </div>
           </div>
@@ -148,12 +116,7 @@ export default function AboutSection() {
             {/* Header above slider */}
             <div className="mb-4 text-center sm:text-left">
               <span
-                className="text-[#1A1008] uppercase tracking-[0.2em] font-medium"
-                style={{
-                  fontFamily: "var(--font-montserrat)",
-                  fontSize: "0.72rem",
-                  letterSpacing: "0.22em",
-                }}
+                className="text-[#1A1008] uppercase tracking-[0.2em] font-medium text-xs"
               >
                 THE TRANSFORMATION
               </span>
@@ -168,12 +131,10 @@ export default function AboutSection() {
             >
               {/* AFTER (Full Image Background) */}
               <div className="absolute inset-0">
-                <Image
+                <img
                   src="/images/transformation.jpg"
                   alt="Transformation After"
-                  fill
-                  className="object-cover object-center"
-                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="w-full h-full object-cover object-center pointer-events-none"
                   draggable={false}
                 />
                 {/* AFTER label badge */}
@@ -193,12 +154,10 @@ export default function AboutSection() {
                   className="absolute inset-0"
                   style={{ width: `${(100 / sliderPos) * 100}%` }}
                 >
-                  <Image
+                  <img
                     src="/images/transformation.jpg"
                     alt="Transformation Before"
-                    fill
-                    className="object-cover object-center filter grayscale-[30%] brightness-[92%]"
-                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className="w-full h-full object-cover object-center filter grayscale-[30%] brightness-[92%] pointer-events-none"
                     draggable={false}
                   />
                 </div>

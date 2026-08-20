@@ -1,6 +1,4 @@
-"use client";
-
-import { testimonials } from "@/lib/data";
+import { testimonials } from "../lib/data";
 
 export default function Testimonials() {
   return (
@@ -10,13 +8,8 @@ export default function Testimonials() {
         {/* Section Heading */}
         <div className="text-center mb-16">
           <h2
-            className="text-[#1A1008] uppercase tracking-[0.25em]"
-            style={{
-              fontFamily: "var(--font-cormorant)",
-              fontSize: "clamp(2rem, 3.5vw, 3rem)",
-              fontWeight: 400,
-              letterSpacing: "0.22em",
-            }}
+            className="text-[#1A1008] uppercase tracking-[0.25em] font-cormorant text-3xl sm:text-4xl font-normal"
+            style={{ letterSpacing: "0.22em" }}
           >
             KIND WORDS
           </h2>
@@ -30,8 +23,7 @@ export default function Testimonials() {
               
               {/* Gold Quote Mark */}
               <div
-                className="text-[#9E7B3B] text-4xl mb-3 select-none"
-                style={{ fontFamily: "serif", lineHeight: 1 }}
+                className="text-[#9E7B3B] text-4xl mb-3 select-none font-serif leading-none"
               >
                 ““
               </div>
@@ -39,10 +31,6 @@ export default function Testimonials() {
               {/* Quote Body */}
               <p
                 className="text-[#1A1008]/85 text-xs sm:text-[13px] leading-relaxed mb-6 max-w-xs italic"
-                style={{
-                  fontFamily: "var(--font-montserrat)",
-                  lineHeight: 1.8,
-                }}
               >
                 {t.quote}
               </p>
@@ -50,7 +38,6 @@ export default function Testimonials() {
               {/* Client Name */}
               <span
                 className="text-[#1A1008] uppercase tracking-[0.2em] font-semibold text-[11px]"
-                style={{ fontFamily: "var(--font-montserrat)" }}
               >
                 {t.name}
               </span>

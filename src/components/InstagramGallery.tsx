@@ -1,7 +1,4 @@
-"use client";
-
-import Image from "next/image";
-import { instagramImages, siteConfig } from "@/lib/data";
+import { instagramImages, siteConfig } from "../lib/data";
 
 export default function InstagramGallery() {
   return (
@@ -11,13 +8,8 @@ export default function InstagramGallery() {
         {/* Section Heading */}
         <div className="text-center mb-12">
           <h2
-            className="text-[#1A1008] uppercase tracking-[0.25em]"
-            style={{
-              fontFamily: "var(--font-cormorant)",
-              fontSize: "clamp(2rem, 3.5vw, 3rem)",
-              fontWeight: 400,
-              letterSpacing: "0.22em",
-            }}
+            className="text-[#1A1008] uppercase tracking-[0.25em] font-cormorant text-3xl sm:text-4xl font-normal"
+            style={{ letterSpacing: "0.22em" }}
           >
             FROM THE GRAM
           </h2>
@@ -26,7 +18,6 @@ export default function InstagramGallery() {
             target="_blank"
             rel="noopener noreferrer"
             className="text-[#9E7B3B] text-xs tracking-widest uppercase hover:underline mt-2 inline-block font-medium"
-            style={{ fontFamily: "var(--font-montserrat)" }}
           >
             {siteConfig.instagramHandle}
           </a>
@@ -42,12 +33,10 @@ export default function InstagramGallery() {
               rel="noopener noreferrer"
               className="group relative aspect-square rounded overflow-hidden shadow-sm"
             >
-              <Image
+              <img
                 src={item.image}
                 alt={item.alt}
-                fill
-                className="object-cover transition-transform duration-500 group-hover:scale-110"
-                sizes="(max-width: 640px) 25vw, 12vw"
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
               />
               <div className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                 <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -66,13 +55,7 @@ export default function InstagramGallery() {
             href={siteConfig.instagram}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-[#9E7B3B] hover:text-[#1A1008] transition-colors duration-200 no-underline font-medium"
-            style={{
-              fontFamily: "var(--font-montserrat)",
-              fontSize: "0.68rem",
-              letterSpacing: "0.2em",
-              textTransform: "uppercase",
-            }}
+            className="inline-flex items-center gap-2 text-[#9E7B3B] hover:text-[#1A1008] transition-colors duration-200 no-underline font-medium text-[11px] tracking-[0.2em] uppercase"
           >
             FOLLOW THE JOURNEY &rarr;
           </a>

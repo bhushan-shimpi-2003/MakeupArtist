@@ -1,9 +1,6 @@
-"use client";
-
 import { useState, useMemo } from "react";
-import Image from "next/image";
 import Lightbox from "./Lightbox";
-import { portfolioItems, portfolioCategories, PortfolioCategory } from "@/lib/data";
+import { portfolioItems, portfolioCategories, PortfolioCategory } from "../lib/data";
 
 export default function PortfolioGrid() {
   const [activeCategory, setActiveCategory] = useState<PortfolioCategory>("all");
@@ -38,19 +35,11 @@ export default function PortfolioGrid() {
           <button
             key={cat}
             onClick={() => setActiveCategory(cat)}
-            className="transition-all duration-200"
+            className="transition-all duration-200 text-[10px] tracking-[0.2em] uppercase font-medium py-2.5 px-6 rounded-[2px] cursor-pointer"
             style={{
-              fontFamily: "var(--font-montserrat)",
-              fontSize: "0.62rem",
-              letterSpacing: "0.2em",
-              textTransform: "uppercase",
-              fontWeight: 500,
-              padding: "0.6rem 1.4rem",
               border: `1px solid ${activeCategory === cat ? "#9E7B3B" : "#E8E2D6"}`,
               backgroundColor: activeCategory === cat ? "#9E7B3B" : "transparent",
               color: activeCategory === cat ? "#FAF7F2" : "#1A1008",
-              borderRadius: "2px",
-              cursor: "pointer",
             }}
           >
             {cat === "all" ? "ALL" : cat.toUpperCase()}
@@ -58,7 +47,7 @@ export default function PortfolioGrid() {
         ))}
       </div>
 
-      {/* Masonry / Grid */}
+      {/* Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {filtered.map((item, idx) => (
           <div
@@ -70,12 +59,10 @@ export default function PortfolioGrid() {
             onKeyDown={(e) => e.key === "Enter" && openLightbox(idx)}
             aria-label={`View ${item.category} look`}
           >
-            <Image
+            <img
               src={item.image}
               alt={item.alt}
-              fill
-              className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
             />
             
             {/* Hover overlay with label */}
@@ -84,13 +71,11 @@ export default function PortfolioGrid() {
             >
               <span
                 className="text-[#9E7B3B] text-[11px] font-semibold tracking-widest uppercase mb-1"
-                style={{ fontFamily: "var(--font-montserrat)" }}
               >
                 {item.category}
               </span>
               <p
-                className="text-[#FAF7F2] text-sm"
-                style={{ fontFamily: "var(--font-cormorant)", fontSize: "1.2rem" }}
+                className="text-[#FAF7F2] font-cormorant text-xl font-normal"
               >
                 {item.alt}
               </p>

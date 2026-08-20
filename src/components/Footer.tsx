@@ -1,13 +1,11 @@
-"use client";
-
-import Link from "next/link";
-import { navLinks, siteConfig } from "@/lib/data";
+import { Link } from "react-router-dom";
+import { navLinks, siteConfig } from "../lib/data";
 
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#1A1008] py-16 px-8 lg:px-16">
+    <footer className="bg-[#1A1008] py-16 px-6 sm:px-10 lg:px-14 border-t border-[#3D2B1A]">
       <div className="max-w-[1440px] mx-auto">
 
         {/* Top Row */}
@@ -15,37 +13,20 @@ export default function Footer() {
 
           {/* Brand */}
           <div className="flex flex-col gap-3">
-            <Link href="/" className="no-underline">
+            <Link to="/" className="no-underline">
               <span
-                className="block text-[#FAF7F2]"
-                style={{
-                  fontFamily: "var(--font-cormorant)",
-                  fontSize: "1.5rem",
-                  fontWeight: 400,
-                  letterSpacing: "0.1em",
-                }}
+                className="block text-[#FAF7F2] font-cormorant text-2xl font-normal tracking-wider"
               >
                 Ayesha Juthani
               </span>
               <span
-                className="block text-[#C9A96E] mt-1"
-                style={{
-                  fontFamily: "var(--font-montserrat)",
-                  fontSize: "0.55rem",
-                  letterSpacing: "0.3em",
-                  textTransform: "uppercase",
-                }}
+                className="block text-[#9E7B3B] mt-1 text-[9px] tracking-[0.3em] uppercase"
               >
                 Makeup Artist
               </span>
             </Link>
             <p
-              className="text-[#FAF7F2]/50 mt-4"
-              style={{
-                fontFamily: "var(--font-montserrat)",
-                fontSize: "0.75rem",
-                lineHeight: 1.8,
-              }}
+              className="text-[#FAF7F2]/50 mt-4 text-xs leading-relaxed"
             >
               Crafting looks as unique as you.
               <br />
@@ -54,59 +35,36 @@ export default function Footer() {
           </div>
 
           {/* Navigation */}
-          <nav className="flex flex-col gap-4">
+          <nav className="flex flex-col gap-3">
             <span
-              className="text-[#C9A96E] mb-2"
-              style={{
-                fontFamily: "var(--font-montserrat)",
-                fontSize: "0.6rem",
-                letterSpacing: "0.25em",
-                textTransform: "uppercase",
-              }}
+              className="text-[#9E7B3B] mb-2 text-[10px] tracking-[0.25em] uppercase font-semibold"
             >
-              Pages
+              PAGES
             </span>
             {navLinks.map((link) => (
               <Link
                 key={link.href}
-                href={link.href}
-                className="text-[#FAF7F2]/60 hover:text-[#FAF7F2] transition-colors duration-300 no-underline"
-                style={{
-                  fontFamily: "var(--font-montserrat)",
-                  fontSize: "0.72rem",
-                  letterSpacing: "0.1em",
-                }}
+                to={link.href}
+                className="text-[#FAF7F2]/60 hover:text-[#FAF7F2] transition-colors duration-200 no-underline text-xs tracking-wider"
               >
                 {link.label}
               </Link>
             ))}
           </nav>
 
-          {/* Social */}
-          <div className="flex flex-col gap-4">
+          {/* Social & Contact */}
+          <div className="flex flex-col gap-3">
             <span
-              className="text-[#C9A96E] mb-2"
-              style={{
-                fontFamily: "var(--font-montserrat)",
-                fontSize: "0.6rem",
-                letterSpacing: "0.25em",
-                textTransform: "uppercase",
-              }}
+              className="text-[#9E7B3B] mb-2 text-[10px] tracking-[0.25em] uppercase font-semibold"
             >
-              Connect
+              CONNECT
             </span>
             <a
               href={siteConfig.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#FAF7F2]/60 hover:text-[#FAF7F2] transition-colors duration-300 no-underline flex items-center gap-2"
-              style={{
-                fontFamily: "var(--font-montserrat)",
-                fontSize: "0.72rem",
-                letterSpacing: "0.1em",
-              }}
+              className="text-[#FAF7F2]/60 hover:text-[#FAF7F2] transition-colors duration-200 no-underline flex items-center gap-2 text-xs"
             >
-              {/* Instagram icon */}
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                 <rect x="2" y="2" width="20" height="20" rx="5" />
                 <circle cx="12" cy="12" r="5" />
@@ -114,66 +72,36 @@ export default function Footer() {
               </svg>
               Instagram
             </a>
-            {/* [PLACEHOLDER] WhatsApp — replace with real number */}
             <a
               href={siteConfig.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#FAF7F2]/60 hover:text-[#FAF7F2] transition-colors duration-300 no-underline flex items-center gap-2"
-              style={{
-                fontFamily: "var(--font-montserrat)",
-                fontSize: "0.72rem",
-                letterSpacing: "0.1em",
-              }}
+              className="text-[#FAF7F2]/60 hover:text-[#FAF7F2] transition-colors duration-200 no-underline flex items-center gap-2 text-xs"
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                 <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
               </svg>
-              WhatsApp {/* [PLACEHOLDER] */}
+              WhatsApp
             </a>
-            {/* [PLACEHOLDER] Email — replace with real email */}
-            <a
-              href={siteConfig.email}
-              className="text-[#FAF7F2]/60 hover:text-[#FAF7F2] transition-colors duration-300 no-underline flex items-center gap-2"
-              style={{
-                fontFamily: "var(--font-montserrat)",
-                fontSize: "0.72rem",
-                letterSpacing: "0.1em",
-              }}
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                <polyline points="22,6 12,13 2,6"/>
-              </svg>
-              {siteConfig.emailDisplay} {/* [PLACEHOLDER] */}
-            </a>
+            <span className="text-[#FAF7F2]/60 text-xs">
+              {siteConfig.location}
+            </span>
           </div>
         </div>
 
         {/* Bottom Row */}
         <div className="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p
-            className="text-[#FAF7F2]/30"
-            style={{
-              fontFamily: "var(--font-montserrat)",
-              fontSize: "0.65rem",
-              letterSpacing: "0.1em",
-            }}
+            className="text-[#FAF7F2]/30 text-[11px] tracking-wider"
           >
             &copy; {year} Ayesha Juthani. All rights reserved.
           </p>
           <div className="flex gap-6">
             <Link
-              href="/contact"
-              className="text-[#FAF7F2]/30 hover:text-[#C9A96E] transition-colors duration-300 no-underline"
-              style={{
-                fontFamily: "var(--font-montserrat)",
-                fontSize: "0.6rem",
-                letterSpacing: "0.15em",
-                textTransform: "uppercase",
-              }}
+              to="/contact"
+              className="text-[#FAF7F2]/30 hover:text-[#9E7B3B] transition-colors duration-200 no-underline text-[10px] tracking-widest uppercase"
             >
-              Book a Session
+              BOOK A SESSION
             </Link>
           </div>
         </div>

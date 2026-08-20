@@ -1,8 +1,6 @@
-"use client";
-
 import { useState, useEffect } from "react";
-import Link from "next/link";
-import { navLinks, siteConfig } from "@/lib/data";
+import { Link } from "react-router-dom";
+import { navLinks, siteConfig } from "../lib/data";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -41,29 +39,19 @@ export default function Navbar() {
         <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 flex items-center justify-between">
           
           {/* Logo / Brand — exact match from mockup */}
-          <Link href="/" className="flex flex-col items-center leading-none no-underline group" onClick={closeMenu}>
+          <Link to="/" className="flex flex-col items-center leading-none no-underline group" onClick={closeMenu}>
             <div className="flex items-center gap-2">
               <span className="w-5 h-px bg-[#1A1008]/40" />
               <span
-                className="text-[#1A1008] uppercase tracking-[0.25em]"
-                style={{
-                  fontFamily: "var(--font-cormorant)",
-                  fontSize: "1.2rem",
-                  fontWeight: 500,
-                  letterSpacing: "0.22em",
-                }}
+                className="text-[#1A1008] uppercase tracking-[0.25em] font-cormorant text-lg font-medium"
+                style={{ letterSpacing: "0.22em" }}
               >
                 AYESHA JUTHANI
               </span>
               <span className="w-5 h-px bg-[#1A1008]/40" />
             </div>
             <span
-              className="text-[#1A1008]/70 uppercase mt-1 tracking-[0.35em]"
-              style={{
-                fontFamily: "var(--font-montserrat)",
-                fontSize: "0.55rem",
-                fontWeight: 400,
-              }}
+              className="text-[#1A1008]/70 uppercase mt-1 tracking-[0.35em] text-[9px] font-normal"
             >
               MAKEUP ARTIST
             </span>
@@ -74,15 +62,8 @@ export default function Navbar() {
             {navLinks.map((link) => (
               <Link
                 key={link.href}
-                href={link.href}
-                className="text-[#1A1008]/85 hover:text-[#9E7B3B] transition-colors duration-200 no-underline"
-                style={{
-                  fontFamily: "var(--font-montserrat)",
-                  fontSize: "0.62rem",
-                  fontWeight: 500,
-                  letterSpacing: "0.2em",
-                  textTransform: "uppercase",
-                }}
+                to={link.href}
+                className="text-[#1A1008]/85 hover:text-[#9E7B3B] transition-colors duration-200 no-underline text-[10px] font-medium tracking-[0.2em] uppercase"
               >
                 {link.label}
               </Link>
@@ -92,19 +73,9 @@ export default function Navbar() {
           {/* Right Button / Mobile Menu Toggle */}
           <div className="flex items-center gap-4">
             <Link
-              href="/contact"
-              className="hidden sm:inline-flex items-center justify-center transition-all duration-300 no-underline text-[#FAF7F2] hover:bg-[#85652D]"
-              style={{
-                backgroundColor: "#9E7B3B",
-                padding: "0.6rem 1.4rem",
-                fontFamily: "var(--font-montserrat)",
-                fontSize: "0.62rem",
-                fontWeight: 500,
-                letterSpacing: "0.18em",
-                textTransform: "uppercase",
-                borderRadius: "3px",
-                boxShadow: "0 2px 10px rgba(158, 123, 59, 0.2)",
-              }}
+              to="/contact"
+              className="hidden sm:inline-flex items-center justify-center transition-all duration-300 no-underline text-[#FAF7F2] hover:bg-[#85652D] text-[10px] font-medium tracking-[0.18em] uppercase py-2.5 px-5 rounded-[3px] shadow-sm"
+              style={{ backgroundColor: "#9E7B3B" }}
             >
               BOOK YOUR DATE
             </Link>
@@ -145,30 +116,19 @@ export default function Navbar() {
           {navLinks.map((link) => (
             <Link
               key={link.href}
-              href={link.href}
+              to={link.href}
               onClick={closeMenu}
-              className="text-[#FAF7F2] hover:text-[#9E7B3B] transition-colors duration-200 no-underline"
-              style={{
-                fontFamily: "var(--font-cormorant)",
-                fontSize: "2rem",
-                fontWeight: 400,
-                letterSpacing: "0.15em",
-              }}
+              className="text-[#FAF7F2] hover:text-[#9E7B3B] transition-colors duration-200 no-underline font-cormorant text-3xl tracking-widest"
             >
               {link.label}
             </Link>
           ))}
           <div className="mt-8 flex flex-col items-center gap-4">
             <Link
-              href="/contact"
+              to="/contact"
               onClick={closeMenu}
-              className="btn-primary"
-              style={{
-                backgroundColor: "#9E7B3B",
-                borderColor: "#9E7B3B",
-                fontSize: "0.7rem",
-                padding: "0.8rem 2rem",
-              }}
+              className="py-3 px-8 text-xs font-semibold tracking-widest text-[#FAF7F2] rounded uppercase"
+              style={{ backgroundColor: "#9E7B3B" }}
             >
               BOOK YOUR DATE
             </Link>

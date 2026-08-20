@@ -1,8 +1,5 @@
-"use client";
-
 import { useEffect, useCallback, useRef } from "react";
-import Image from "next/image";
-import { PortfolioItem } from "@/lib/data";
+import { PortfolioItem } from "../lib/data";
 
 interface LightboxProps {
   items: PortfolioItem[];
@@ -22,7 +19,6 @@ export default function Lightbox({
   const current = items[currentIndex];
   const touchStartX = useRef<number | null>(null);
 
-  // Keyboard navigation
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -33,7 +29,6 @@ export default function Lightbox({
     return () => window.removeEventListener("keydown", handleKey);
   }, [onClose, onPrev, onNext]);
 
-  // Prevent body scroll
   useEffect(() => {
     document.body.style.overflow = "hidden";
     return () => {
@@ -41,7 +36,6 @@ export default function Lightbox({
     };
   }, []);
 
-  // Touch/swipe support
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0].clientX;
   };
@@ -67,8 +61,7 @@ export default function Lightbox({
 
   return (
     <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center"
-      style={{ background: "rgba(26, 16, 8, 0.96)" }}
+      className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#1A1008]/95 backdrop-blur-md"
       onClick={handleOverlayClick}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
@@ -79,32 +72,22 @@ export default function Lightbox({
       {/* Close button */}
       <button
         onClick={onClose}
-        className="absolute top-6 right-6 z-50 text-[#FAF7F2]/70 hover:text-[#FAF7F2] transition-colors duration-300 flex items-center gap-2"
-        style={{
-          fontFamily: "var(--font-montserrat)",
-          fontSize: "0.6rem",
-          letterSpacing: "0.2em",
-          textTransform: "uppercase",
-          background: "none",
-          border: "none",
-          cursor: "pointer",
-        }}
+        className="absolute top-6 right-6 z-50 text-[#FAF7F2]/80 hover:text-[#FAF7F2] transition-colors flex items-center gap-2 text-xs tracking-widest uppercase bg-transparent border-0 cursor-pointer"
         aria-label="Close lightbox"
       >
         <span>Close</span>
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-          <path d="M1 1L13 13M13 1L1 13" stroke="currentColor" strokeWidth="1.2"/>
+        <svg width="16" height="16" viewBox="0 0 14 14" fill="none">
+          <path d="M1 1L13 13M13 1L1 13" stroke="currentColor" strokeWidth="1.5"/>
         </svg>
       </button>
 
       {/* Prev button */}
       <button
         onClick={(e) => { e.stopPropagation(); onPrev(); }}
-        className="absolute left-4 lg:left-8 z-50 text-[#FAF7F2]/60 hover:text-[#FAF7F2] transition-colors duration-300 p-4"
-        style={{ background: "none", border: "none", cursor: "pointer" }}
+        className="absolute left-4 lg:left-8 z-50 text-[#FAF7F2]/60 hover:text-[#FAF7F2] p-4 bg-transparent border-0 cursor-pointer"
         aria-label="Previous image"
       >
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
           <path d="M15 18L9 12L15 6"/>
         </svg>
       </button>
@@ -112,36 +95,23 @@ export default function Lightbox({
       {/* Next button */}
       <button
         onClick={(e) => { e.stopPropagation(); onNext(); }}
-        className="absolute right-4 lg:right-8 z-50 text-[#FAF7F2]/60 hover:text-[#FAF7F2] transition-colors duration-300 p-4"
-        style={{ background: "none", border: "none", cursor: "pointer" }}
+        className="absolute right-4 lg:right-8 z-50 text-[#FAF7F2]/60 hover:text-[#FAF7F2] p-4 bg-transparent border-0 cursor-pointer"
         aria-label="Next image"
       >
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
           <path d="M9 18L15 12L9 6"/>
         </svg>
       </button>
 
       {/* Image container */}
       <div
-        className="relative mx-16 lg:mx-32"
-        style={{
-          maxWidth: "900px",
-          maxHeight: "85vh",
-          width: "100%",
-          aspectRatio: current.aspectRatio === "portrait" ? "3/4"
-            : current.aspectRatio === "landscape" ? "4/3"
-            : current.aspectRatio === "tall" ? "2/3"
-            : "1/1",
-        }}
+        className="relative mx-12 lg:mx-28 max-w-[850px] max-h-[82vh] flex items-center justify-center"
         onClick={(e) => e.stopPropagation()}
       >
-        <Image
+        <img
           src={current.image}
           alt={current.alt}
-          fill
-          className="object-contain"
-          sizes="(max-width: 1024px) 90vw, 900px"
-          priority
+          className="max-w-full max-h-[82vh] object-contain rounded shadow-2xl"
         />
       </div>
 
@@ -150,24 +120,12 @@ export default function Lightbox({
         className="absolute bottom-6 left-0 right-0 flex justify-center items-center gap-6"
       >
         <span
-          style={{
-            fontFamily: "var(--font-montserrat)",
-            fontSize: "0.58rem",
-            letterSpacing: "0.25em",
-            textTransform: "uppercase",
-            color: "#C9A96E",
-          }}
+          className="text-[#9E7B3B] text-xs font-semibold tracking-widest uppercase"
         >
           {current.category}
         </span>
         <span
-          style={{
-            fontFamily: "var(--font-montserrat)",
-            fontSize: "0.58rem",
-            letterSpacing: "0.15em",
-            color: "#FAF7F2",
-            opacity: 0.4,
-          }}
+          className="text-[#FAF7F2]/40 text-xs tracking-wider"
         >
           {currentIndex + 1} / {items.length}
         </span>
