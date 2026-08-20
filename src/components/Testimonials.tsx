@@ -2,11 +2,11 @@ import { testimonials } from "../lib/data";
 
 export default function Testimonials() {
   return (
-    <section className="py-20 lg:py-28 bg-[#FAF7F2]">
+    <section className="py-8 lg:py-12 bg-[#FAF7F2]">
       <div className="max-w-[1520px] mx-auto px-6 sm:px-10 lg:px-16">
         
-        {/* Section Heading — 25% Larger with generous whitespace separation */}
-        <div className="text-center mb-16">
+        {/* Section Heading */}
+        <div className="text-center mb-10">
           <span className="text-[#9E7B3B] uppercase tracking-[0.28em] text-[11px] font-medium block mb-3">
             CLIENT EXPERIENCES
           </span>

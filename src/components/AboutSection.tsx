@@ -51,7 +51,7 @@ export default function AboutSection() {
   }, [updatePosition]);
 
   return (
-    <section className="py-20 lg:py-28 bg-[#FAF7F2]">
+    <section className="py-8 lg:py-12 bg-[#FAF7F2]">
       <div className="max-w-[1520px] mx-auto px-6 sm:px-10 lg:px-16">
         
         {/* 3-Column Unified Section: [About Copy] | [Large Editorial Portrait] | [Prominent Before/After Slider] */}

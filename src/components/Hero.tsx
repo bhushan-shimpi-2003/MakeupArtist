@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 export default function Hero() {
   return (
-    <section className="relative w-full min-h-[85vh] lg:min-h-[90vh] bg-[#FAF7F2] flex items-center pt-24 lg:pt-20 pb-12 lg:pb-16 overflow-hidden">
+    <section className="relative w-full bg-[#FAF7F2] flex items-center pt-20 lg:pt-16 pb-6 lg:pb-10 overflow-hidden">
       <div className="max-w-[1440px] mx-auto w-full px-6 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-8">
         
         {/* Left Column (Text & Editorial Headline) */}

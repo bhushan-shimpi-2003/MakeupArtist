@@ -3,7 +3,7 @@ import { siteConfig } from "../lib/data";
 
 export default function BookingCTA() {
   return (
-    <section className="relative bg-[#21150C] text-[#FAF7F2] py-20 lg:py-28 overflow-hidden">
+    <section className="relative bg-[#21150C] text-[#FAF7F2] py-12 lg:py-16 overflow-hidden">
       <div className="max-w-[1520px] mx-auto px-6 sm:px-10 lg:px-16">
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">

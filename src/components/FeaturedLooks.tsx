@@ -3,7 +3,7 @@ import { featuredLooks } from "../lib/data";
 
 export default function FeaturedLooks() {
   return (
-    <section className="py-20 lg:py-28 bg-[#FAF7F2]">
+    <section className="py-8 lg:py-12 bg-[#FAF7F2]">
       <div className="max-w-[1520px] mx-auto px-6 sm:px-10 lg:px-16">
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
